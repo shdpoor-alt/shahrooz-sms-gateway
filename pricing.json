@@ -133,6 +133,17 @@
   "supportTelegram": "",
   "supportBale": "",
   "supportEmail": "",
+  "downloads": {
+    "version": "1.0.0",
+    "windowsSetupUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.0.0.exe",
+    "windowsFileName": "SMS-Manager-Offline-Setup-1.0.0.exe",
+    "windowsSizeMb": "239.27",
+    "windowsSha256": "1C84242503BCF6A33DDBA2192B8B2CF8FBE0C187CBE8AAB96DA6319CE8F406E8",
+    "androidApkUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk",
+    "androidFileName": "sms-manager-mobile.apk",
+    "androidSizeMb": "9.13",
+    "androidSha256": "1E39C1E372D98EA6DF5E927AD9D156BF57F4C43B7ADE42DBE0F049FCA5E06F28"
+  },
   "paymentMethods": {
     "directOrder": {
       "enabled": true,

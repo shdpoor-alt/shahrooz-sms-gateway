@@ -151,6 +151,7 @@
       </div>
       <nav class="nav-links">
         <a href="#features" id="nav-features">Features</a>
+        <a href="#download" id="nav-download">Download</a>
         <a href="#tutorials" id="nav-tutorials">Video Tutorials</a>
         <a href="#pricing" id="nav-pricing">Plans & Buy</a>
       </nav>
@@ -168,9 +169,19 @@
       <h1 id="ui-hero-title">Turn Any Android Phone Into a Private SMS Gateway &amp; REST API Server</h1>
       <p id="ui-hero-desc"></p>
       <div class="hero-actions">
-        <a href="#pricing" class="btn-primary" id="ui-cta-buy">Choose License Plan</a>
+        <a href="#download" class="btn-primary" id="ui-cta-download">Download for Windows (.exe)</a>
+        <a href="#pricing" class="btn-secondary" id="ui-cta-buy">Choose License Plan</a>
         <a href="#tutorials" class="btn-secondary" id="ui-cta-watch">Watch Video Guides</a>
       </div>
+    </section>
+
+    <!-- Download Center (Windows Setup .exe + Android APK via GitHub Releases) -->
+    <section class="section" id="download">
+      <div class="section-head">
+        <h2 id="ui-dl-title">Download Software &amp; Android Companion App</h2>
+        <p id="ui-dl-sub"></p>
+      </div>
+      <div class="grid-2" id="download-grid"></div>
     </section>
 
     <!-- Features -->
@@ -286,6 +297,14 @@
         cardNumber: '6037991556847295',
         cardHolder: 'شهروز دادپور',
         bankName: 'بانک ملی ایران',
+        downloads: {
+          version: '1.0.0',
+          windowsSetupUrl: 'https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.0.0.exe',
+          windowsSizeMb: '239.27',
+          windowsSha256: '1C84242503BCF6A33DDBA2192B8B2CF8FBE0C187CBE8AAB96DA6319CE8F406E8',
+          androidApkUrl: 'https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk',
+          androidSizeMb: '9.13'
+        },
         paymentMethods: { directOrder: { enabled: true }, cryptoGateway: { enabled: false }, cardGateway: { enabled: false } },
         tutorials: [
           { id: 'connect', duration: '01:45', videoUrl: '', title: { en: '1. Connect Android Phone (Wi-Fi QR & USB ADB)', fa: '۱. اتصال گوشی اندروید با Wi-Fi و کابل USB' }, summary: { en: 'Pair Android bridge via QR scan or zero-setup portable USB ADB.', fa: 'اتصال گوشی اندروید با اسکن QR یا کابل USB بدون پیش‌نیاز.' } },
@@ -299,11 +318,22 @@
         en: {
           dir: 'ltr', locale: 'en-US',
           brand: 'Shahrooz SMS Gateway',
-          navFeatures: 'Features', navTutorials: 'Video Tutorials', navPricing: 'Plans & Buy',
+          navFeatures: 'Features', navDownload: 'Download', navTutorials: 'Video Tutorials', navPricing: 'Plans & Buy',
           heroBadge: 'Zero Cloud Fees · Dual-SIM Android Bridge · International Ready',
           heroTitle: 'Turn Any Android Phone Into Your Private SMS Gateway & REST API Server',
           heroDesc: 'Run bulk campaigns, transactional OTPs, two-way SMS inbox, and local REST API integrations directly from your Windows desktop and Android phone — with Gregorian & Jalali calendars, E.164 support, and built-in country compliance rules.',
-          ctaBuy: 'Choose Plan & Order', ctaWatch: 'Watch Video Walkthroughs',
+          ctaDownload: '⬇ Download Windows (.exe)', ctaBuy: 'Choose Plan & Order', ctaWatch: 'Watch Video Walkthroughs',
+          dlTitle: 'Download Desktop & Android Companion App',
+          dlSub: 'Direct high-speed CDN download from official GitHub Releases (no source code exposed).',
+          dlWinTitle: '🪟 Windows Desktop Installer (.exe)',
+          dlWinDesc: 'Includes Desktop Server, Web Dashboard, Electron App, and Portable USB ADB tools (Windows 10/11 x64).',
+          dlWinBtn: '⬇ Download Windows Setup',
+          dlWinSmartScreen: 'If Windows Defender SmartScreen appears: click "More info" → "Run anyway".',
+          dlAndTitle: '📱 Android Companion App (.apk)',
+          dlAndDesc: 'Install on your dual-SIM Android phone to relay SMS & Delivery Reports over Wi-Fi or USB.',
+          dlAndBtn: '⬇ Download Android APK',
+          dlChecksumLabel: 'SHA-256:',
+          dlVersionLabel: 'Version',
           featTitle: 'Built for Local Reliability & Worldwide Deployment',
           featSub: 'No monthly third-party SMS gateway markups. Pay only your SIM carrier rates.',
           features: [
@@ -340,11 +370,22 @@
         fa: {
           dir: 'rtl', locale: 'fa-IR',
           brand: 'سامانه پیامک شهروز',
-          navFeatures: 'امکانات', navTutorials: 'فیلم‌های آموزشی', navPricing: 'خرید و تعرفه',
+          navFeatures: 'امکانات', navDownload: 'دانلود نرم‌افزار', navTutorials: 'فیلم‌های آموزشی', navPricing: 'خرید و تعرفه',
           heroBadge: 'کاملاً آفلاین و مستقل · پل ارتباطی دوسیم‌کارت اندروید · نسخه بین‌المللی',
           heroTitle: 'گوشی اندرویدی خود را به درگاه پیامک اختصاصی و سرور REST API تبدیل کنید',
           heroDesc: 'ارسال پیامک‌های انبوه اکسل، کدهای تایید OTP، صندوق گفتگوی دوطرفه و اتصال نرم‌افزارهای حسابداری بدون نیاز به پنل‌های ابری و اینترنت — با پشتیبانی از ۵ زبان، تقویم شمسی و میلادی و انطباق خودکار با قوانین ارسال پیامک کشورها.',
-          ctaBuy: 'انتخاب پلن و خرید لایسنس', ctaWatch: 'مشاهده آموزش‌های تصویری',
+          ctaDownload: '⬇ دانلود نسخه ویندوز (.exe)', ctaBuy: 'انتخاب پلن و خرید لایسنس', ctaWatch: 'مشاهده آموزش‌های تصویری',
+          dlTitle: 'دانلود نسخه نصبی ویندوز و اپلیکیشن اندروید',
+          dlSub: 'لینک مستقیم و پرسرعت از سرور GitHub Releases (تنها فایل نصبی نهایی، بدون انتشار سورس برنامه).',
+          dlWinTitle: '🪟 فایل نصبی ویندوز (.exe — تک‌کلیک)',
+          dlWinDesc: 'شامل سرور محلی، پنل مدیریت دسکتاپ، اپلیکیشن الکترون و ابزار پرتابل USB ADB (ویندوز ۱۰ و ۱۱، ۶۴ بیت).',
+          dlWinBtn: '⬇ دانلود نصبی ویندوز (.exe)',
+          dlWinSmartScreen: 'در صورت نمایش هشدار Windows SmartScreen: روی "More info" و سپس "Run anyway" کلیک کنید.',
+          dlAndTitle: '📱 اپلیکیشن رابط گوشی اندروید (.apk)',
+          dlAndDesc: 'نصب روی گوشی اندرویدی دوسیم‌کارت برای ارسال، دریافت و گزارش تحویل پیامک روی وای‌فای یا USB.',
+          dlAndBtn: '⬇ دانلود اپ اندروید (.apk)',
+          dlChecksumLabel: 'کد صحت SHA-256:',
+          dlVersionLabel: 'نسخه',
           featTitle: 'طراحی‌شده برای پایداری داخلی و فروش بین‌المللی',
           featSub: 'بدون کارمزد واسطه‌گری؛ تنها هزینه شارژ/بسته سیم‌کارت خودتان را می‌پردازید.',
           features: [
@@ -381,11 +422,22 @@
         ar: {
           dir: 'rtl', locale: 'ar-SA',
           brand: 'بوابة الرسائل شهروز',
-          navFeatures: 'المميزات', navTutorials: 'الشروحات المرئية', navPricing: 'الباقات والشراء',
+          navFeatures: 'المميزات', navDownload: 'التحميل', navTutorials: 'الشروحات المرئية', navPricing: 'الباقات والشراء',
           heroBadge: 'بدون رسوم سحابية · شريحتان · جاهز للاستخدام العالمي',
           heroTitle: 'حوّل أي هاتف أندرويد إلى بوابة SMS خاصة وخادم REST API',
           heroDesc: 'حملات Excel الجماعية، رموز التحقق OTP، صندوق وارد ثنائي الاتجاه، وربط الأنظمة المحاسبية — مع التقويمين الميلادي والهجري الشمسي ودعم E.164 والامتثال التنظيمي للدول.',
-          ctaBuy: 'اختر الباقة واطلب الآن', ctaWatch: 'شاهد الشروحات التعليمية',
+          ctaDownload: '⬇ تحميل لنظام ويندوز (.exe)', ctaBuy: 'اختر الباقة واطلب الآن', ctaWatch: 'شاهد الشروحات التعليمية',
+          dlTitle: 'تحميل برنامج ويندوز وتطبيق الأندرويد',
+          dlSub: 'تحميل مباشر وعالي السرعة عبر GitHub Releases الرسمي.',
+          dlWinTitle: '🪟 مثبت ويندوز (.exe)',
+          dlWinDesc: 'يتضمن الخادم المحلي، لوحة التحكم، وأداة USB ADB المحمولة (Windows 10/11 64-bit).',
+          dlWinBtn: '⬇ تحميل ملف ويندوز',
+          dlWinSmartScreen: 'إذا ظهر تنبيه Windows SmartScreen: اختر "More info" ثم "Run anyway".',
+          dlAndTitle: '📱 تطبيق الأندرويد المرافق (.apk)',
+          dlAndDesc: 'ثبّته على هاتف الأندرويد لإرسال الرسائل واستقبال تقارير التسليم عبر Wi-Fi أو USB.',
+          dlAndBtn: '⬇ تحميل تطبيق أندرويد',
+          dlChecksumLabel: 'SHA-256:',
+          dlVersionLabel: 'الإصدار',
           featTitle: 'مصمم للاعتمادية المحلية والانتشار العالمي',
           featSub: 'ادفع فقط تكلفة شريحة الاتصال الخاصة بك دون وسطاء.',
           features: [
@@ -422,11 +474,22 @@
         tr: {
           dir: 'ltr', locale: 'tr-TR',
           brand: 'Shahrooz SMS Ağ Geçidi',
-          navFeatures: 'Özellikler', navTutorials: 'Eğitim Videoları', navPricing: 'Planlar ve Satın Al',
+          navFeatures: 'Özellikler', navDownload: 'İndir', navTutorials: 'Eğitim Videoları', navPricing: 'Planlar ve Satın Al',
           heroBadge: 'Bulut Ücreti Yok · Çift SIM Android Köprüsü · Küresel',
           heroTitle: 'Herhangi Bir Android Telefonu Özel SMS Ağ Geçidine ve REST API Sunucusuna Dönüştürün',
           heroDesc: 'Excel toplu SMS, OTP doğrulama, iki yönlü gelen kutusu ve yerel REST API entegrasyonu — Miladi/Şemsi takvimler, E.164 numaralar ve ülke yasal uyumluluk profilleriyle.',
-          ctaBuy: 'Plan Seç ve Sipariş Ver', ctaWatch: 'Eğitimleri İzle',
+          ctaDownload: '⬇ Windows için İndir (.exe)', ctaBuy: 'Plan Seç ve Sipariş Ver', ctaWatch: 'Eğitimleri İzle',
+          dlTitle: 'Masaüstü Programı ve Android Uygulamasını İndirin',
+          dlSub: 'Resmi GitHub Releases üzerinden doğrudan yüksek hızlı indirme.',
+          dlWinTitle: '🪟 Windows Kurulum Dosyası (.exe)',
+          dlWinDesc: 'Masaüstü Sunucu, Web Paneli ve Taşınabilir USB ADB araçlarını içerir (Windows 10/11 x64).',
+          dlWinBtn: '⬇ Windows Kurulumunu İndir',
+          dlWinSmartScreen: 'Windows SmartScreen uyarısı çıkarsa: "Ek bilgi" → "Yine de çalıştır" seçeneğine tıklayın.',
+          dlAndTitle: '📱 Android Yardımcı Uygulama (.apk)',
+          dlAndDesc: 'Wi-Fi veya USB üzerinden SMS göndermek ve iletim raporu almak için Android telefona kurun.',
+          dlAndBtn: '⬇ Android APK İndir',
+          dlChecksumLabel: 'SHA-256:',
+          dlVersionLabel: 'Sürüm',
           featTitle: 'Yerel Güvenilirlik ve Küresel Kullanım İçin Tasarlandı',
           featSub: 'Aracı ücreti yok; yalnızca kendi SIM operatör tarifenizi ödersiniz.',
           features: [
@@ -463,11 +526,22 @@
         ckb: {
           dir: 'rtl', locale: 'ckb-IQ',
           brand: 'دەروازەی پەیامی شەهروز',
-          navFeatures: 'تایبەتمەندییەکان', navTutorials: 'ڤیدیۆی فێرکاری', navPricing: 'پلانەکان و کڕین',
+          navFeatures: 'تایبەتمەندییەکان', navDownload: 'داگرتن', navTutorials: 'ڤیدیۆی فێرکاری', navPricing: 'پلانەکان و کڕین',
           heroBadge: 'بێ تێچووی هەوری · دوو سیمکارت · ئامادەی جیهانی',
           heroTitle: 'هەر مۆبایلێکی ئەندرۆید بکە بە دەروازەی تایبەتی SMS و سێرڤەری REST API',
           heroDesc: 'ناردنی بەکۆمەڵی Excel، کۆدی OTP، گفتوگۆی دوولایەنە و بەستنەوەی بەرنامەکانی ژمێریاری — لەگەڵ ڕۆژژمێری زایینی و هەتاوی و گونجانی یاسایی وڵاتان.',
-          ctaBuy: 'پلان هەڵبژێرە و داوابکە', ctaWatch: 'سەیری فێرکاری بکە',
+          ctaDownload: '⬇ داگرتن بۆ ویندۆز (.exe)', ctaBuy: 'پلان هەڵبژێرە و داوابکە', ctaWatch: 'سەیری فێرکاری بکە',
+          dlTitle: 'داگرتنی بەرنامەی ویندۆز و ئەپی ئەندرۆید',
+          dlSub: 'داگرتنی ڕاستەوخۆ و خێرا لە GitHub Releases.',
+          dlWinTitle: '🪟 دامەزرێنەری ویندۆز (.exe)',
+          dlWinDesc: 'سێرڤەری ناوخۆیی و ئەپی دسکتۆپ و ئامرازی USB ADB لەخۆدەگرێت (Windows 10/11 64-bit).',
+          dlWinBtn: '⬇ داگرتنی بەرنامەی ویندۆز',
+          dlWinSmartScreen: 'ئەگەر ئاگاداری Windows SmartScreen دەرکەوت: کلیک لە "More info" ← "Run anyway" بکە.',
+          dlAndTitle: '📱 ئەپی هاوکاری ئەندرۆید (.apk)',
+          dlAndDesc: 'لەسەر مۆبایل دایبمەزرێنە بۆ ناردن و وەرگرتنی پەیام لەسەر Wi-Fi یان USB.',
+          dlAndBtn: '⬇ داگرتنی APK ئەندرۆید',
+          dlChecksumLabel: 'SHA-256:',
+          dlVersionLabel: 'وەشان',
           featTitle: 'دروستکراوە بۆ کارکردنی ناوخۆیی و جیهانی',
           featSub: 'تەنها تێچووی سیمکارتەکەی خۆت دەدەیت بەبێ نێوەندگیر.',
           features: [
@@ -572,13 +646,17 @@
         document.documentElement.dir = t.dir;
         document.getElementById('ui-brand').textContent = t.brand;
         document.getElementById('nav-features').textContent = t.navFeatures;
+        document.getElementById('nav-download').textContent = t.navDownload;
         document.getElementById('nav-tutorials').textContent = t.navTutorials;
         document.getElementById('nav-pricing').textContent = t.navPricing;
         document.getElementById('ui-hero-badge').textContent = t.heroBadge;
         document.getElementById('ui-hero-title').textContent = t.heroTitle;
         document.getElementById('ui-hero-desc').textContent = t.heroDesc;
+        document.getElementById('ui-cta-download').textContent = t.ctaDownload;
         document.getElementById('ui-cta-buy').textContent = t.ctaBuy;
         document.getElementById('ui-cta-watch').textContent = t.ctaWatch;
+        document.getElementById('ui-dl-title').textContent = t.dlTitle;
+        document.getElementById('ui-dl-sub').textContent = t.dlSub;
         document.getElementById('ui-feat-title').textContent = t.featTitle;
         document.getElementById('ui-feat-sub').textContent = t.featSub;
         document.getElementById('ui-tut-title').textContent = t.tutTitle;
@@ -600,6 +678,37 @@
           div.innerHTML = '<h3>' + item[0] + '</h3><p>' + item[1] + '</p>';
           fGrid.appendChild(div);
         });
+      }
+
+      function renderDownloads() {
+        var t = getT();
+        var dl = (livePricing && livePricing.downloads) || {};
+        var winUrl = dl.windowsSetupUrl || 'https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.0.0.exe';
+        var andUrl = dl.androidApkUrl || 'https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk';
+        var ver = dl.version || '1.0.0';
+        var winSize = dl.windowsSizeMb ? (dl.windowsSizeMb + ' MB') : 'Installer';
+        var andSize = dl.androidSizeMb ? (dl.androidSizeMb + ' MB') : 'APK';
+        var shaHtml = dl.windowsSha256
+          ? '<div style="margin-top:8px; font-size:10px; color:#64748b; word-break:break-all; font-family:monospace;">' + t.dlChecksumLabel + ' ' + dl.windowsSha256 + '</div>'
+          : '';
+
+        var grid = document.getElementById('download-grid');
+        if (!grid) return;
+        grid.innerHTML =
+          '<div class="card">' +
+            '<h3>' + t.dlWinTitle + '</h3>' +
+            '<p style="margin-bottom:10px;">' + t.dlWinDesc + '</p>' +
+            '<div style="font-size:11px; color:#38bdf8; font-weight:700; margin-bottom:12px;">' + t.dlVersionLabel + ' ' + ver + ' · ' + winSize + '</div>' +
+            '<a href="' + winUrl + '" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:6px;">' + t.dlWinBtn + '</a>' +
+            '<div style="margin-top:10px; font-size:11px; color:#fcd34d;">⚠️ ' + t.dlWinSmartScreen + '</div>' +
+            shaHtml +
+          '</div>' +
+          '<div class="card">' +
+            '<h3>' + t.dlAndTitle + '</h3>' +
+            '<p style="margin-bottom:10px;">' + t.dlAndDesc + '</p>' +
+            '<div style="font-size:11px; color:#34d399; font-weight:700; margin-bottom:12px;">' + t.dlVersionLabel + ' ' + ver + ' · ' + andSize + '</div>' +
+            '<a href="' + andUrl + '" target="_blank" class="btn-secondary" style="display:inline-flex; align-items:center; gap:6px; border-color:rgba(16,185,129,0.45); color:#34d399;">' + t.dlAndBtn + '</a>' +
+          '</div>';
       }
 
       function renderTutorials() {
@@ -945,6 +1054,7 @@
       function renderAll() {
         renderLangBar();
         renderStaticTexts();
+        renderDownloads();
         renderTutorials();
         renderPlansAndCheckout();
       }
