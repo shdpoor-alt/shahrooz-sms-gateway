@@ -1,0 +1,23 @@
+# Shahrooz Offline SMS Gateway (سامانه پیامک آفلاین شهروز)
+
+> Self-hosted, internet-independent Windows desktop & Android dual-SIM SMS gateway and REST API server.
+
+- Official Website (English / Global): https://shdpoor-alt.github.io/shahrooz-sms-gateway/
+- Official Website (Persian / فارسی): https://shdpoor-alt.github.io/shahrooz-sms-gateway/fa.html
+- Live Pricing & Plans JSON Feed: https://shdpoor-alt.github.io/shahrooz-sms-gateway/pricing.json
+- Windows Installer (.exe, 239.27 MB): https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.0.0.exe
+- Android Companion App (.apk, 9.13 MB): https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk
+
+## Core Capabilities
+- **100% Offline & Local Network Operation**: Relays SMS through your own Android smartphone over local Wi-Fi (QR pairing) or zero-setup portable USB ADB (`platform-tools` bundled). Zero cloud subscription or per-message gateway markups.
+- **Dual-SIM Routing & Failover**: Fixed, Round-Robin, Carrier/Prefix matching (custom comma-separated prefixes worldwide like `+447`, `+346`, `+5511`, or Iranian carriers MCI/Irancell/Rightel), hourly/daily quotas, and automatic circuit breaker failover.
+- **International Standards & Compliance**: 5 UI languages (English, Persian, Arabic, Turkish, Sorani Kurdish), Gregorian & Solar Hijri (Jalali) calendars, E.164 international phone numbers, multi-currency cost tracking (USD, EUR, GBP, BRL, TRY, AED, IQD, Toman), and 1-click country compliance presets (UK/EU PECR & GDPR, Spain LSSI, Brazil LGPD/ANATEL, US/Canada TCPA, Turkey IYS/KVKK, GCC, Iran) with quiet hours and multilingual auto opt-out (`STOP`, `UNSUBSCRIBE`, `BAJA`, `SAIR`, `IPTAL`, `لغو ۱۱`).
+- **Excel Bulk Campaigns & Spintax**: Direct `.xlsx` / `.xls` / `.csv` import, smart column mapping, mail-merge variables, annual birthday/anniversary scheduling, and anti-spam Spintax variation (`{Hello|Hi|Greetings}`).
+- **Local REST API & Delivery Reports**: Scoped API keys (`sms:send`, `otp`, `messages:read`), interactive API docs, webhooks, and real-time telecom delivery status (`DELIVERED`).
+
+## Licensing Plans (USD / Toman Reference)
+- 10-Day Evaluation: $3 USD / 30,000 Toman
+- 1-Month License: $9 USD / 100,000 Toman
+- 1-Year License: $39 USD / 1,000,000 Toman
+- 5-Year License: $99 USD / 4,000,000 Toman
+- Lifetime License: $199 USD / 25,000,000 Toman

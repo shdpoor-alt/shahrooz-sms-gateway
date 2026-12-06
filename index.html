@@ -3,8 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shahrooz Offline SMS Gateway — Commercial Licensing & Video Guide</title>
-  <meta name="description" content="Turn your Android phone into an offline dual-SIM SMS gateway and REST API server. Multi-country compliance, Gregorian & Jalali calendars, Excel bulk campaigns, and instant HWID licensing." />
+  <title>Shahrooz Offline SMS Gateway — Android Dual-SIM SMS Gateway &amp; Local REST API</title>
+  <meta name="description" content="Turn any Android phone into an offline dual-SIM SMS gateway and local REST API server for Windows. No cloud fees, Excel bulk SMS with Spintax, Gregorian &amp; Jalali calendars, E.164 support, and multi-country compliance." />
+  <meta name="keywords" content="offline SMS gateway, Android SMS gateway Windows, dual SIM SMS server, self-hosted SMS REST API, Excel bulk SMS sender, Spintax SMS software, local OTP SMS gateway, E.164 SMS gateway" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://shdpoor-alt.github.io/shahrooz-sms-gateway/" />
+  <link rel="alternate" hreflang="en" href="https://shdpoor-alt.github.io/shahrooz-sms-gateway/" />
+  <link rel="alternate" hreflang="fa" href="https://shdpoor-alt.github.io/shahrooz-sms-gateway/fa.html" />
+  <link rel="alternate" hreflang="x-default" href="https://shdpoor-alt.github.io/shahrooz-sms-gateway/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shahrooz Offline SMS Gateway — Private Dual-SIM SMS Server &amp; REST API" />
+  <meta property="og:description" content="Self-hosted Windows &amp; Android SMS gateway. Send bulk Excel campaigns, automate OTPs over local REST API, and stay compliant across UK/EU, Spain, Brazil, US, Turkey, GCC &amp; Iran." />
+  <meta property="og:url" content="https://shdpoor-alt.github.io/shahrooz-sms-gateway/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shahrooz Offline SMS Gateway — Private Android SMS Server" />
+  <meta name="twitter:description" content="No cloud SMS fees. Connect any dual-SIM Android phone via Wi-Fi QR or portable USB ADB to Windows." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Shahrooz Offline SMS Gateway",
+        "alternateName": ["سامانه پیامک آفلاین شهروز", "SMS Bridge"],
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Windows 10, Windows 11, Android",
+        "softwareVersion": "1.0.0",
+        "url": "https://shdpoor-alt.github.io/shahrooz-sms-gateway/",
+        "downloadUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.0.0.exe",
+        "description": "Self-hosted Windows desktop and Android companion dual-SIM SMS gateway and local REST API server supporting offline operation, Excel bulk SMS, Spintax, E.164 international phone numbers, Gregorian & Jalali calendars, and country regulatory compliance presets.",
+        "featureList": [
+          "100% Offline Local Wi-Fi QR & Portable USB ADB Android Bridge",
+          "Dual-SIM Smart Routing, Custom Prefix Matching & Automatic Failover",
+          "Scoped Local REST API, OTP Endpoints & Real-Time Delivery Reports",
+          "Direct Excel (.xlsx/.csv) Bulk Campaigns with Spintax Anti-Spam",
+          "Country Compliance Presets (UK/EU GDPR, Spain LSSI, Brazil LGPD, US TCPA, Turkey IYS, GCC, Iran)",
+          "5 UI Languages (English, Persian, Arabic, Turkish, Kurdish) & Multi-Currency Cost Estimation"
+        ],
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "3",
+          "highPrice": "199",
+          "offerCount": "5"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Shahrooz Offline SMS Gateway work without internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both the Windows desktop server and Android companion app communicate over your local Wi-Fi network or directly through a USB cable using the bundled portable ADB tools without any external internet or cloud SMS server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it outside Iran in countries like the UK, Spain, Brazil, or the US?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It supports international E.164 numbers (+44, +34, +55, +1, etc.), Gregorian and Jalali calendars, USD/EUR/GBP/BRL/TRY/AED/IQD/Toman tariff currencies, custom SIM carrier prefixes, and built-in compliance presets including UK/EU PECR & GDPR, Spain LSSI, Brazil LGPD, US TCPA, and Turkey IYS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there per-SMS cloud platform fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You never pay a cloud gateway markup. Messages are sent through your own dual-SIM Android phone using your mobile carrier plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can accounting software or websites send automated SMS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can create scoped API keys (sms:send, otp, messages:read) and send HTTP POST requests to the local REST API endpoint with live interactive documentation and cURL/Python/PHP/Node examples."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #060b18;
@@ -136,6 +219,17 @@
       border-radius: 20px; padding: 20px; color: var(--text);
     }
     canvas.demo-screen { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 12px; background: #020617; border: 1px solid #334155; display: block; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .compare-table th, .compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: start; }
+    .compare-table th { background: rgba(79,70,229,0.16); font-weight: 800; font-size: 12px; }
+    .code-box {
+      background: #020617; border: 1px solid #334155; border-radius: 14px; padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+      color: #a5f3fc; overflow-x: auto; direction: ltr; text-align: left; white-space: pre;
+    }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: #e2e8f0; }
+    .faq-item p { margin: 0; font-size: 13px; color: var(--muted); }
     footer {
       border-top: 1px solid var(--border); padding: 26px 0; text-align: center;
       font-size: 12px; color: var(--muted); margin-top: 40px;
@@ -151,9 +245,11 @@
       </div>
       <nav class="nav-links">
         <a href="#features" id="nav-features">Features</a>
+        <a href="#guide" id="nav-guide">Full Guide</a>
         <a href="#download" id="nav-download">Download</a>
         <a href="#tutorials" id="nav-tutorials">Video Tutorials</a>
         <a href="#pricing" id="nav-pricing">Plans & Buy</a>
+        <a href="fa.html" style="color:#38bdf8;">🇮🇷 فارسی</a>
       </nav>
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
         <div class="lang-bar" id="lang-bar"></div>
@@ -167,7 +263,7 @@
     <section class="hero">
       <div class="hero-badge" id="ui-hero-badge">Zero Cloud Fees · Dual-SIM Android Bridge · Global Ready</div>
       <h1 id="ui-hero-title">Turn Any Android Phone Into a Private SMS Gateway &amp; REST API Server</h1>
-      <p id="ui-hero-desc"></p>
+      <p id="ui-hero-desc">Run bulk Excel SMS campaigns, transactional OTPs, two-way SMS inbox, and local REST API integrations directly from your Windows desktop and dual-SIM Android phone — with zero cloud fees, Gregorian &amp; Jalali calendars, E.164 international phone numbers, and built-in compliance rules for every country.</p>
       <div class="hero-actions">
         <a href="#download" class="btn-primary" id="ui-cta-download">Download for Windows (.exe)</a>
         <a href="#pricing" class="btn-secondary" id="ui-cta-buy">Choose License Plan</a>
@@ -179,7 +275,7 @@
     <section class="section" id="download">
       <div class="section-head">
         <h2 id="ui-dl-title">Download Software &amp; Android Companion App</h2>
-        <p id="ui-dl-sub"></p>
+        <p id="ui-dl-sub">Direct high-speed CDN download from official GitHub Releases (binary installer only; no private source code exposed).</p>
       </div>
       <div class="grid-2" id="download-grid"></div>
     </section>
@@ -188,9 +284,73 @@
     <section class="section" id="features">
       <div class="section-head">
         <h2 id="ui-feat-title">Built for Local Reliability &amp; Worldwide Deployment</h2>
-        <p id="ui-feat-sub"></p>
+        <p id="ui-feat-sub">No monthly cloud gateway markups. Pay only your SIM mobile carrier rates.</p>
       </div>
-      <div class="grid-3" id="features-grid"></div>
+      <div class="grid-3" id="features-grid">
+        <div class="card"><h3>📱 Dual-SIM Smart Failover</h3><p>Route SMS via custom carrier prefixes (+447, +346, +5511, etc.), round-robin, hourly/daily quotas, and automatic circuit breaker protection.</p></div>
+        <div class="card"><h3>🌍 Multi-Country Compliance</h3><p>One-click presets for UK/EU (GDPR/PECR), Spain (LSSI), Brazil (LGPD/ANATEL), US/CA (TCPA), Turkey (İYS), GCC &amp; Iran with Quiet Hours &amp; auto opt-out.</p></div>
+        <div class="card"><h3>📅 Dual Calendar &amp; Currencies</h3><p>Full Gregorian and Solar Hijri (Jalali) calendars, E.164 number validation, and USD/EUR/GBP/BRL/TRY/AED/IQD/Toman tariff estimation.</p></div>
+        <div class="card"><h3>🔌 Portable USB ADB &amp; Wi-Fi QR</h3><p>Connect Android over local Wi-Fi QR scan or bundled portable USB ADB tools without installing Android Studio or Java.</p></div>
+        <div class="card"><h3>📊 Excel Import &amp; Spintax</h3><p>Import .xlsx/.xls/.csv sheets with column mapping, per-recipient scheduling, birthday anniversaries, and Spintax text variation.</p></div>
+        <div class="card"><h3>⚙️ Scoped REST API &amp; Webhooks</h3><p>Integrate accounting, ERP, CRM, or websites via scoped API keys (`sms:send`, `otp`, `messages:read`) with live delivery tracking (`DELIVERED`).</p></div>
+      </div>
+    </section>
+
+    <!-- Complete Documentation & Modules Breakdown -->
+    <section class="section" id="guide">
+      <div class="section-head">
+        <h2 id="ui-guide-title">Complete System Overview &amp; Architecture</h2>
+        <p id="ui-guide-sub">Everything inside Shahrooz Offline SMS Gateway — from local phone relay to REST API automation.</p>
+      </div>
+      <div class="grid-2" id="guide-grid" style="margin-bottom:20px;">
+        <div class="card">
+          <h3>🖥️ 1. Desktop Control Panel &amp; Live Telemetry</h3>
+          <p>Displays 7/14-day send/delivery analytics charts, Android battery %, Wi-Fi/USB signal strength, dual-SIM circuit breaker health, daily quota usage, and audible disconnect alerts (for Xiaomi/Samsung/Huawei background sleep protection).</p>
+        </div>
+        <div class="card">
+          <h3>💬 2. Two-Way Inbox, Approvals Queue &amp; Contacts CRM</h3>
+          <p>Read replies grouped per phone conversation with OTP copy badges, require manual operator approval if enabled, manage Contact Groups &amp; custom fields, and automatically enforce Blacklist &amp; multilingual opt-out (`STOP`, `UNSUBSCRIBE`, `BAJA`, `SAIR`, `İPTAL`, `لغو ۱۱`).</p>
+        </div>
+        <div class="card">
+          <h3>🌐 3. Designed for Any Country Worldwide</h3>
+          <p>Switch seamlessly between Iran (+98 / Jalali / MCI-Irancell-Rightel) and Global E.164 mode (+44 UK, +34 Spain, +55 Brazil, +1 US/CA, +90 Turkey, +971 UAE, +964 Iraq, etc.) with country-code delivery analytics reports and decimal SMS cost tracking.</p>
+        </div>
+        <div class="card">
+          <h3>🔒 4. Scoped REST API &amp; Multi-Operator Security</h3>
+          <p>Create isolated operator accounts, enable idle screen lock and OTP code masking, back up your entire database automatically, and integrate external ERP/CRM software over LAN or localhost.</p>
+        </div>
+      </div>
+      <div class="code-box"># Example: Send an SMS or OTP from your Accounting / ERP / Website
+curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: YOUR_SCOPED_API_KEY" \
+  -d '{ "to": "+447700900123", "text": "Your verification code is 482910" }'</div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section" id="compare">
+      <div class="section-head">
+        <h2 id="ui-cmp-title">Why Offline Android Gateway vs. Cloud SMS Panels?</h2>
+        <p id="ui-cmp-sub">Full ownership of your data, hardware, and telecom rates.</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="compare-table" id="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Shahrooz Offline SMS Gateway</th>
+              <th>Typical Cloud SMS Panels</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Per-SMS Gateway Markup</td><td style="color:#34d399; font-weight:700;">$0 (Your own SIM plan only)</td><td>Ongoing per-SMS surcharges &amp; credit expiry</td></tr>
+            <tr><td>Offline / Local LAN Operation</td><td style="color:#34d399; font-weight:700;">Works 100% without internet (Wi-Fi / USB)</td><td>Requires external internet &amp; third-party uptime</td></tr>
+            <tr><td>Data &amp; Customer Privacy</td><td style="color:#34d399; font-weight:700;">Stored 100% locally on your PC</td><td>Uploaded to external cloud servers</td></tr>
+            <tr><td>Two-Way Conversations &amp; Delivery Ticks</td><td style="color:#34d399; font-weight:700;">Included (SENT + carrier DELIVERED)</td><td>Usually costs extra virtual number rental</td></tr>
+            <tr><td>Licensing Model</td><td style="color:#34d399; font-weight:700;">One-time / Yearly affordable license</td><td>Recurring monthly fees + per-message billing</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Video Tutorials & Interactive Demos -->
@@ -248,6 +408,20 @@
 
         <!-- Payment Action Buttons (Method 1 Active + Method 2 Crypto + Method 3 Card Ready) -->
         <div class="pay-buttons" id="pay-buttons"></div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions (SEO + Buyer Clarity) -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2 id="ui-faq-title">Frequently Asked Questions</h2>
+        <p id="ui-faq-sub">Common technical and licensing answers for global &amp; local users.</p>
+      </div>
+      <div class="grid-2" id="faq-grid">
+        <div class="faq-item"><h3>Does it work completely offline without internet?</h3><p>Yes. Your Windows PC and Android phone talk over your local Wi-Fi router or a direct USB cable (portable ADB included). No external cloud SMS server is needed.</p></div>
+        <div class="faq-item"><h3>Can I install it outside Iran (UK, Spain, Brazil, US, EU, Turkey)?</h3><p>Yes. Select English, Arabic, Turkish, Kurdish, or Persian and choose International E.164 mode + Gregorian calendar + your local currency (USD/EUR/GBP/BRL/TRY) and country compliance preset.</p></div>
+        <div class="faq-item"><h3>Why does Windows show SmartScreen on the .exe installer?</h3><p>Because it is a new independent installer without an expensive EV code-signing certificate yet. Click "More info" then "Run anyway", or verify the published SHA-256 checksum above.</p></div>
+        <div class="faq-item"><h3>How are license keys generated and delivered?</h3><p>Every installation displays a unique Hardware ID (HWID). After selecting a plan and sending your inquiry/order with your HWID, you receive a cryptographic key to paste directly into the activation screen.</p></div>
       </div>
     </section>
   </main>
