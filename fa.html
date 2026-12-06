@@ -7,6 +7,7 @@
   <meta name="description" content="نرم‌افزار ارسال و دریافت پیامک آفلاین با گوشی اندروید روی کامپیوتر ویندوز، بدون نیاز به اینترنت و پنل ابری. ارسال گروهی از اکسل، Spintax، تقویم شمسی و میلادی، انطباق قوانین کشورها و REST API حسابداری." />
   <meta name="keywords" content="نرم افزار ارسال پیامک با گوشی اندروید, درگاه پیامک آفلاین, ارسال پیامک انبوه از اکسل بدون اینترنت, وب سرویس پیامک محلی حسابداری, سامانه پیامک شهروز, اتصال گوشی به کامپیوتر برای ارسال پیامک" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="canonical" href="https://shdpoor-alt.github.io/shahrooz-sms-gateway/fa.html" />
   <link rel="alternate" hreflang="fa" href="https://shdpoor-alt.github.io/shahrooz-sms-gateway/fa.html" />
   <link rel="alternate" hreflang="en" href="https://shdpoor-alt.github.io/shahrooz-sms-gateway/" />
@@ -15,6 +16,9 @@
   <meta property="og:title" content="سامانه پیامک آفلاین شهروز — درگاه پیامک دوسیم‌کارت و REST API محلی" />
   <meta property="og:description" content="گوشی اندرویدی خود را به درگاه ارسال پیامک انبوه و OTP تبدیل کنید؛ بدون کارمزد پنل ابری و با اتصال به نرم‌افزارهای حسابداری و CRM." />
   <meta property="og:url" content="https://shdpoor-alt.github.io/shahrooz-sms-gateway/fa.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -71,143 +75,314 @@
   </script>
   <style>
     :root {
-      --bg: #060b18;
-      --surface: #0f172a;
-      --border: rgba(148, 163, 184, 0.18);
+      --bg: #030712;
+      --surface: #0b1220;
+      --border: rgba(148, 163, 184, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #4f46e5;
-      --accent: #06b6d4;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top right, rgba(79,70,229,0.18), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(6,182,212,0.12), transparent 45%),
-                  var(--bg);
+      font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 130, 246, 0.18), transparent),
+        radial-gradient(circle at 15% 25%, rgba(99, 102, 241, 0.12), transparent 40%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    a { color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
     .topbar {
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(6, 11, 24, 0.88);
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(3, 7, 18, 0.8);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
-    .brand-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: grid; place-items: center; font-size: 18px; }
-    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
-    .nav-links a { color: inherit; text-decoration: none; }
+    .topbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; text-decoration: none; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .nav-links a { text-decoration: none; transition: color .15s; }
     .nav-links a:hover { color: #fff; }
-    .pill-btn { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: none; }
-    .pill-btn.active { background: rgba(79,70,229,0.28); border-color: #6366f1; color: #fff; }
-    .hero { padding: 52px 0 32px; text-align: center; }
-    .hero-badge { display: inline-flex; padding: 5px 14px; border-radius: 999px; background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.35); color: #67e8f9; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(24px, 3.6vw, 38px); line-height: 1.35; margin: 0 0 14px; font-weight: 900; }
-    .hero p { max-width: 780px; margin: 0 auto 24px; color: var(--muted); font-size: 15px; }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), #4338ca); color: #fff; border: none; padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none; }
-    .btn-secondary { background: var(--surface); color: #e2e8f0; border: 1px solid var(--border); padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none; }
-    .section { padding: 36px 0; }
-    .section-head { text-align: center; margin-bottom: 24px; }
-    .section-head h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
-    .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-    .card { background: linear-gradient(165deg, rgba(22,32,56,0.85), rgba(15,23,42,0.95)); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
-    .card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
-    .card p { margin: 0; font-size: 13px; color: var(--muted); }
-    .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-    .compare-table th, .compare-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: right; }
-    .compare-table th { background: rgba(79,70,229,0.16); font-weight: 800; font-size: 12px; }
-    .code-box { background: #020617; border: 1px solid #334155; border-radius: 14px; padding: 14px 16px; font-family: monospace; font-size: 12px; color: #a5f3fc; overflow-x: auto; direction: ltr; text-align: left; white-space: pre; }
-    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 22px; }
-    .plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; cursor: pointer; }
-    .plan-card.selected { border-color: #6366f1; background: rgba(79,70,229,0.16); }
-    .plan-price { font-size: 20px; font-weight: 900; color: #34d399; margin: 8px 0 4px; }
-    .checkout-panel { background: var(--surface); border: 1px solid rgba(99,102,241,0.35); border-radius: 20px; padding: 22px; }
-    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
-    .field input, .field select, .field textarea { width: 100%; background: #020617; border: 1px solid #334155; color: #f8fafc; border-radius: 10px; padding: 9px 12px; font-size: 13px; outline: none; font-family: inherit; }
-    .pay-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .pay-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
-    footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; font-size: 12px; color: var(--muted); margin-top: 32px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: rgba(15, 23, 42, 0.85); color: var(--muted);
+      border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .pill-btn.active { background: rgba(59, 130, 246, 0.22); border-color: #3b82f6; color: #fff; }
+
+    .hero { padding: 54px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 38px; align-items: center; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7; font-size: 12px; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; }
+    .hero h1 {
+      font-size: clamp(25px, 3.6vw, 40px); line-height: 1.32; margin: 0 0 16px; font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-desc { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border: none;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.35);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(15, 23, 42, 0.85); color: #e2e8f0; border: 1px solid var(--border);
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+    }
+    .trust-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-top: 16px; border-top: 1px solid var(--border); }
+    @media (max-width: 640px) { .trust-strip { grid-template-columns: repeat(2, 1fr); } }
+    .trust-item strong { display: block; font-size: 14px; font-weight: 800; color: #fff; }
+    .trust-item span { font-size: 11px; color: var(--muted); }
+
+    .showcase-wrap { position: relative; padding-bottom: 18px; }
+    .desktop-frame {
+      background: linear-gradient(160deg, #0f172a, #070d1b);
+      border: 1px solid rgba(99, 102, 241, 0.32); border-radius: 20px; padding: 14px;
+      box-shadow: 0 28px 65px rgba(0,0,0,0.65), 0 0 50px rgba(59,130,246,0.12);
+    }
+    .win-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .mock-kpi { background: rgba(2, 6, 23, 0.65); border: 1px solid var(--border); border-radius: 10px; padding: 9px; }
+    .mock-kpi small { display: block; font-size: 10px; color: var(--muted); }
+    .mock-kpi b { font-size: 15px; color: #fff; }
+    .mock-chart { height: 80px; border-radius: 10px; background: rgba(2, 6, 23, 0.55); border: 1px solid var(--border); padding: 10px 12px; display: flex; align-items: flex-end; gap: 7px; margin-bottom: 10px; }
+    .mock-bar { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #3b82f6, rgba(59,130,246,0.2)); }
+    .mock-sim-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; }
+    .mock-sim { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.28); border-radius: 10px; padding: 8px 10px; }
+    .phone-float {
+      position: absolute; bottom: 0; inset-inline-end: -10px; width: 184px;
+      background: #020617; border: 2px solid #334155; border-radius: 22px; padding: 10px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.75);
+    }
+    @media (max-width: 640px) { .phone-float { position: static; width: 100%; margin-top: 12px; } }
+    .phone-notch { width: 44px; height: 4px; border-radius: 99px; background: #334155; margin: 0 auto 8px; }
+
+    .section { padding: 44px 0; }
+    .section-head { text-align: center; margin-bottom: 28px; }
+    .section-eyebrow { display: inline-block; font-size: 11px; font-weight: 800; color: #60a5fa; margin-bottom: 4px; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(21px, 2.8vw, 28px); font-weight: 800; }
+    .section-head p { margin: 0 auto; max-width: 660px; color: var(--muted); font-size: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: linear-gradient(170deg, rgba(17, 26, 46, 0.85), rgba(11, 18, 32, 0.96));
+      border: 1px solid var(--border); border-radius: 18px; padding: 22px; transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: rgba(99,102,241,0.35); transform: translateY(-2px); }
+    .icon-box {
+      width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 14px;
+      background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.28); color: #60a5fa;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; color: #fff; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .tut-card { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tut-stage {
+      position: relative; height: 188px; border-radius: 13px; margin-bottom: 14px; overflow: hidden; cursor: pointer;
+      background: linear-gradient(145deg, #070e1d, #0f1b35); border: 1px solid rgba(99, 102, 241, 0.28);
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tut-stage:hover { border-color: #60a5fa; }
+    .tut-overlay-play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(3, 7, 18, 0.25); transition: background .2s; }
+    .tut-stage:hover .tut-overlay-play { background: rgba(3, 7, 18, 0.08); }
+    .play-btn-badge {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px;
+      background: rgba(37, 99, 235, 0.94); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.5);
+    }
+    .dur-chip {
+      position: absolute; bottom: 10px; inset-inline-end: 10px; z-index: 2;
+      background: rgba(2, 6, 23, 0.88); border: 1px solid var(--border); color: #cbd5e1;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    }
+
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
+    .compare-table th, .compare-table td { padding: 13px 18px; border-bottom: 1px solid var(--border); text-align: right; }
+    .compare-table th { background: rgba(59, 130, 246, 0.14); font-weight: 800; font-size: 12.5px; }
+    .code-wrap { background: #020617; border: 1px solid #1e293b; border-radius: 16px; padding: 16px 18px; }
+    .code-box { font-size: 12.5px; color: #7dd3fc; overflow-x: auto; direction: ltr; text-align: left; white-space: pre; margin: 0; }
+
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .plan-card {
+      position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+      cursor: pointer; transition: all .18s;
+    }
+    .plan-card.selected { border-color: #3b82f6; background: linear-gradient(170deg, rgba(37, 99, 235, 0.18), rgba(15, 23, 42, 0.95)); box-shadow: 0 0 0 1px #3b82f6; }
+    .plan-ribbon { position: absolute; top: 12px; inset-inline-end: 12px; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+    .plan-price { font-size: 21px; font-weight: 900; color: #34d399; margin: 10px 0 4px; }
+    .checkout-panel { background: linear-gradient(170deg, #0e172a, #090f1d); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 22px; padding: 24px; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .field input, .field select, .field textarea { width: 100%; background: #020617; border: 1px solid #334155; color: #f8fafc; border-radius: 10px; padding: 10px 12px; font-size: 13px; outline: none; font-family: inherit; }
+    .pay-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .pay-btn { display: inline-flex; align-items: center; gap: 7px; padding: 11px 17px; border-radius: 11px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(12px); align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { width: 100%; max-width: 860px; background: var(--surface); border: 1px solid rgba(99,102,241,0.35); border-radius: 22px; padding: 22px; color: var(--text); }
+    .walkthrough-stage { background: radial-gradient(circle at top right, rgba(59,130,246,0.16), transparent 55%), #020617; border: 1px solid #1e293b; border-radius: 16px; padding: 24px; min-height: 280px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: center; }
+    @media (max-width: 720px) { .walkthrough-stage { grid-template-columns: 1fr; } }
+    .wt-screen { background: #0f172a; border: 1px solid rgba(59,130,246,0.35); border-radius: 14px; padding: 16px; }
+    .wt-bar { height: 5px; border-radius: 99px; background: #1e293b; overflow: hidden; margin-top: 14px; }
+    .wt-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width .25s; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 40px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-icon">📡</div>
+      <a href="#top" class="brand">
+        <img src="./icon.svg" alt="لوگوی سامانه پیامک شهروز" class="brand-logo" />
         <span>سامانه پیامک آفلاین شهروز</span>
-      </div>
+      </a>
       <nav class="nav-links">
-        <a href="#features">امکانات</a>
-        <a href="#guide">معرفی کامل</a>
         <a href="#download">دانلود</a>
+        <a href="#features">امکانات</a>
+        <a href="#tutorials">آموزش‌های تعاملی</a>
+        <a href="#guide">مستندات API</a>
         <a href="#pricing">تعرفه و خرید</a>
-        <a href="#faq">سوالات متداول</a>
         <a href="index.html" class="pill-btn">🌐 English / Global</a>
       </nav>
       <button id="currency-btn" class="pill-btn active" type="button">🇮🇷 تومان / دلار</button>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
     <section class="hero">
-      <div class="hero-badge">کاملاً آفلاین · پل دوسیم‌کارت اندروید · درگاه API حسابداری و CRM</div>
-      <h1>گوشی اندرویدی خود را به درگاه پیامک اختصاصی و سرور REST API محلی تبدیل کنید</h1>
-      <p>بدون نیاز به اینترنت، بدون کارمزد پنل‌های ابری و بدون محدودیت خطوط تبلیغاتی؛ ارسال پیامک‌های انبوه از اکسل، کد تایید OTP، صندوق گفتگوی دوطرفه و اتصال نرم‌افزارهای حسابداری از روی کامپیوتر ویندوز با سیم‌کارت‌های خودتان.</p>
-      <div class="hero-actions">
-        <a href="#download" class="btn-primary">⬇ دانلود نصبی ویندوز (.exe)</a>
-        <a href="#pricing" class="btn-secondary">انتخاب پلن و سفارش لایسنس</a>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="hero-dot"></span>
+            <span>کاملاً آفلاین · پل دوسیم‌کارت اندروید · درگاه API محلی</span>
+          </div>
+          <h1>گوشی اندرویدی خود را به درگاه پیامک اختصاصی و سرور REST API تبدیل کنید</h1>
+          <p class="hero-desc">بدون نیاز به اینترنت، بدون کارمزد پنل‌های ابری و بدون محدودیت خطوط تبلیغاتی؛ ارسال پیامک انبوه از اکسل با Spintax، کد تایید OTP، صندوق گفتگوی دوطرفه و اتصال نرم‌افزارهای حسابداری مستقیم از روی ویندوز با سیم‌کارت‌های خودتان.</p>
+          <div class="hero-actions">
+            <a href="#download" class="btn-primary">⬇ دانلود نصبی ویندوز (.exe)</a>
+            <a href="#pricing" class="btn-secondary">انتخاب پلن و خرید</a>
+            <a href="#tutorials" class="btn-secondary">مشاهده آموزش تعاملی</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item"><strong>۰٪ کارمزد</strong><span>تعرفه مستقیم سیم‌کارت</span></div>
+            <div class="trust-item"><strong>وای‌فای + USB</strong><span>با ADB پرتابل داخلی</span></div>
+            <div class="trust-item"><strong>حفظ سیم‌کارت</strong><span>Spintax + سقف ۴۵۰</span></div>
+            <div class="trust-item"><strong>۵ زبانه</strong><span>شمسی و میلادی</span></div>
+          </div>
+        </div>
+
+        <div class="showcase-wrap">
+          <div class="desktop-frame">
+            <div class="win-bar">
+              <div class="win-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></div>
+              <span class="mono" style="font-size:11px; color:#94a3b8;">http://127.0.0.1:3000</span>
+              <span style="font-size:10px; font-weight:700; color:#34d399;">● اتصال فعال</span>
+            </div>
+            <div class="mock-kpis">
+              <div class="mock-kpi"><small>تحویل موفق (DELIVERED)</small><b style="color:#34d399;">۹۹.۴٪</b></div>
+              <div class="mock-kpi"><small>درگاه REST API</small><b class="mono" style="color:#60a5fa;">200 OK</b></div>
+              <div class="mock-kpi"><small>تقویم و منطقه</small><b>شمسی / ایران</b></div>
+            </div>
+            <div class="mock-chart" aria-hidden="true">
+              <div class="mock-bar" style="height:45%"></div>
+              <div class="mock-bar" style="height:68%"></div>
+              <div class="mock-bar" style="height:52%"></div>
+              <div class="mock-bar" style="height:85%"></div>
+              <div class="mock-bar" style="height:74%"></div>
+              <div class="mock-bar" style="height:95%"></div>
+              <div class="mock-bar" style="height:88%"></div>
+            </div>
+            <div class="mock-sim-row">
+              <div class="mock-sim"><strong style="color:#34d399;">سیم ۱ · همراه اول</strong><div style="color:#cbd5e1;">سقف روزانه: ۱۵۰ / ۴۵۰</div></div>
+              <div class="mock-sim" style="background:rgba(59,130,246,0.08); border-color:rgba(59,130,246,0.3);"><strong style="color:#60a5fa;">سیم ۲ · ایرانسل</strong><div style="color:#cbd5e1;">Failover آماده</div></div>
+            </div>
+          </div>
+          <div class="phone-float">
+            <div class="phone-notch"></div>
+            <div style="display:flex; justify-content:space-between; font-size:10px; color:#94a3b8; margin-bottom:6px;">
+              <span>رابط اندروید</span><span style="color:#34d399;">🔋 ۹۲٪</span>
+            </div>
+            <div style="background:#0f172a; border:1px solid rgba(16,185,129,0.35); border-radius:10px; padding:8px; font-size:10px;">
+              <div class="mono" style="color:#fff; font-weight:700;">09123456789</div>
+              <div style="color:#94a3b8; margin:2px 0;">کد تایید شما: ۴۸۲۹۱۰</div>
+              <div style="color:#34d399; font-weight:700;">✓✓ تحویل داده شد</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="download">
       <div class="section-head">
+        <span class="section-eyebrow">نسخه رسمی</span>
         <h2>دانلود نرم‌افزار ویندوز و اپلیکیشن اندروید</h2>
-        <p>فایل نصبی تک‌کلیک ویندوز و اپ موبایل همراه (بدون انتشار سورس برنامه در مخزن عمومی)</p>
+        <p>فایل نصبی تک‌کلیک ویندوز و اپ موبایل همراه (تنها فایل نصبی نهایی، بدون انتشار سورس خصوصی برنامه)</p>
       </div>
       <div class="grid-2" id="dl-cards"></div>
     </section>
 
     <section class="section" id="features">
       <div class="section-head">
-        <h2>قابلیت‌های کلیدی سامانه</h2>
-        <p>طراحی‌شده برای پایداری مخابراتی ایران و سازگار با استانداردهای جهانی</p>
+        <span class="section-eyebrow">امکانات</span>
+        <h2>طراحی‌شده برای پایداری مخابراتی ایران و استفاده در سراسر دنیا</h2>
+        <p>بدون هزینه اضافه پنل ابری و با حفظ کامل محرمانگی بانک شماره مشتریان</p>
       </div>
       <div class="grid-3">
-        <div class="card"><h3>🔌 اتصال وای‌فای (QR) و USB پرتابل</h3><p>با اسکن یک کد QR در شبکه محلی یا زدن کابل USB (با ابزار ADB پرتابل داخلی، بدون نیاز به Android Studio) گوشی به دسکتاپ وصل می‌شود.</p></div>
-        <div class="card"><h3>📱 مدیریت هوشمند دو سیم‌کارت</h3><p>تفکیک خودکار همراه اول، ایرانسل و رایتل (یا پیش‌شماره‌های دلخواه خارج از کشور)، سهمیه ساعتی/روزانه و Failover خودکار در خطای آنتن.</p></div>
-        <div class="card"><h3>📊 ارسال اکسل و ضداسپم Spintax</h3><p>بارگذاری مستقیم فایل اکسل (.xlsx/.csv) با نگاشت ستون‌ها، زمان‌بندی تولد و مناسبت‌ها و تنوع‌سازی متن با Spintax برای جلوگیری از مسدودی خط.</p></div>
-        <div class="card"><h3>🛡️ انطباق خودکار با قوانین ارسال</h3><p>دارای ساعات سکوت شبانه، فاصله مجاز بین پیام‌های یک شماره، لیست سیاه خودکار با کلمات «لغو»، «لغو ۱۱»، STOP و پروفایل‌های آماده کشورهای مختلف.</p></div>
-        <div class="card"><h3>⚙️ درگاه REST API و وب‌هوک</h3><p>اتصال آسان نرم‌افزارهای حسابداری (هلو، سپیدار و...)، CRM و سایت‌های محلی با کلید API دارای سطح دسترسی محدود و دریافت تیک تحویل (DELIVERED).</p></div>
-        <div class="card"><h3>🌍 ۵ زبانه + تقویم شمسی و میلادی</h3><p>پشتیبانی کامل از فارسی، انگلیسی، عربی، ترکی و کردی همراه با تقویم شمسی و میلادی و محاسبه هزینه پیامک با تومان و ارزهای جهانی.</p></div>
+        <div class="card"><div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div><h3>اتصال وای‌فای (QR) و USB پرتابل</h3><p>با اسکن یک کد QR در شبکه محلی یا زدن کابل USB (با ADB پرتابل داخل برنامه، بدون نیاز به Android Studio) گوشی فوراً به ویندوز متصل می‌شود.</p></div>
+        <div class="card"><div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>مدیریت هوشمند دو سیم‌کارت</h3><p>تشخیص همراه اول، ایرانسل و رایتل (یا پیش‌شماره‌های اختصاصی خارج از کشور)، سهمیه ساعتی/روزانه و Failover خودکار در خطای آنتن.</p></div>
+        <div class="card"><div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h3>ورود اکسل و ضداسپم Spintax</h3><p>بارگذاری مستقیم اکسل (.xlsx/.csv)، نگاشت ستون‌ها، زمان‌بندی تولد و مناسبت و تنوع‌سازی متن با Spintax برای جلوگیری از مسدودی سیم‌کارت.</p></div>
+        <div class="card"><div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></div><h3>انطباق خودکار با قوانین ارسال</h3><p>ساعات سکوت شبانه، فاصله مجاز بین پیام‌های یک شماره، لیست سیاه خودکار با کلمات «لغو»، «لغو ۱۱»، STOP و پروفایل آماده کشورها.</p></div>
+        <div class="card"><div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>درگاه REST API و وب‌هوک</h3><p>اتصال حسابداری (هلو، سپیدار و...)، CRM و سایت محلی با کلید API دارای سطح دسترسی محدود و دریافت تیک تحویل مخابراتی (DELIVERED).</p></div>
+        <div class="card"><div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg></div><h3>۵ زبانه + تقویم شمسی و میلادی</h3><p>پشتیبانی از فارسی، انگلیسی، عربی، ترکی و کردی همراه با تقویم شمسی/میلادی و محاسبه هزینه با تومان، دلار، یورو، پوند و سایر ارزها.</p></div>
       </div>
+    </section>
+
+    <section class="section" id="tutorials">
+      <div class="section-head">
+        <span class="section-eyebrow">تور تعاملی و آموزش</span>
+        <h2>آموزش‌های تعاملی گام‌به‌گام کار با برنامه</h2>
+        <p>روی هر کارت کلیک کنید تا راهنمای تعاملی مراحل را مشاهده کنید (یا ویدیوی آپلودشده پخش شود).</p>
+      </div>
+      <div class="grid-2" id="tutorials-grid"></div>
     </section>
 
     <section class="section" id="guide">
       <div class="section-head">
-        <h2>بررسی کامل بخش‌های نرم‌افزار و نحوه اتصال API</h2>
+        <span class="section-eyebrow">ساختار فنی</span>
+        <h2>بررسی بخش‌های نرم‌افزار و نمونه کد اتصال API</h2>
         <p>آشنایی با تمام ماژول‌های پنل مدیریتی قبل از نصب</p>
       </div>
       <div class="grid-2" style="margin-bottom:18px;">
-        <div class="card"><h3>۱. داشبورد زنده و پایش سلامت گوشی</h3><p>نمایش نمودار ۷ و ۱۴ روزه ارسال، درصد باتری، قدرت آنتن، مصرف امروز هر سیم‌کارت، وضعیت Circuit Breaker و هشدار صوتی قطع ارتباط در گوشی‌های شیائومی/سامسونگ.</p></div>
+        <div class="card"><h3>۱. داشبورد زنده و هشدار قطع ارتباط</h3><p>نمایش نمودار ۷ و ۱۴ روزه ارسال، درصد باتری، قدرت آنتن، مصرف امروز هر سیم‌کارت و هشدار صوتی قطع ارتباط در گوشی‌های شیائومی و سامسونگ.</p></div>
         <div class="card"><h3>۲. صندوق گفتگوها، صف تأیید و مخاطبین</h3><p>مدیریت پیام‌های ورودی و خروجی مثل پیام‌رسان، کپی سریع کدهای OTP، تأیید دستی پیام‌ها قبل از ارسال و ایمپورت مخاطبین از اکسل یا گوشی.</p></div>
       </div>
-      <div class="code-box"># نمونه ارسال پیامک از نرم‌افزارهای دیگر یا سایت به درگاه محلی
-curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
+      <div class="code-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="mono" style="font-size:11px; color:#94a3b8;">REST API · POST /api/v1/messages/send</span>
+          <button id="copy-curl-btn" type="button" class="pill-btn">کپی دستور cURL</button>
+        </div>
+        <pre class="code-box" id="curl-snippet">curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
   -H "Content-Type: application/json" \
   -H "x-api-key: API_KEY" \
-  -d '{ "to": "09123456789", "text": "کد تایید شما: 482910" }'</div>
+  -d '{ "to": "09123456789", "text": "کد تایید شما: 482910" }'</pre>
+      </div>
     </section>
 
     <section class="section" id="compare">
       <div class="section-head">
+        <span class="section-eyebrow">مقایسه</span>
         <h2>مقایسه با پنل‌های پیامکی آنلاین</h2>
       </div>
       <div style="overflow-x:auto;">
@@ -217,7 +392,7 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
             <tr><td>کارکرد بدون اینترنت</td><td style="color:#34d399; font-weight:700;">بله، ۱۰۰٪ آفلاین روی شبکه محلی یا USB</td><td>خیر، نیازمند اینترنت دائمی</td></tr>
             <tr><td>هزینه پیامک</td><td style="color:#34d399; font-weight:700;">فقط تعرفه سیم‌کارت خودتان (یا بسته‌های اپراتوری)</td><td>هزینه بالاتر هر پارت + مالیات و کارمزد</td></tr>
             <tr><td>امنیت بانک شماره‌ها</td><td style="color:#34d399; font-weight:700;">ذخیره ۱۰۰٪ روی کامپیوتر خود شما</td><td>آپلود شماره‌ها روی سرورهای ابری</td></tr>
-            <tr><td>خط مسدودشده تبلیغاتی</td><td style="color:#34d399; font-weight:700;">ارسال با شماره واقعی گوشی (عبور به لیست مسدود تبلیغاتی با رعایت قوانین)</td><td>نیاز به خط خدماتی و سفته‌/تعهد</td></tr>
+            <tr><td>خط مسدودشده تبلیغاتی</td><td style="color:#34d399; font-weight:700;">ارسال با شماره واقعی گوشی (با رعایت قوانین)</td><td>نیاز به خط خدماتی و تعهد/سفته</td></tr>
           </tbody>
         </table>
       </div>
@@ -225,16 +400,17 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
 
     <section class="section" id="pricing">
       <div class="section-head">
+        <span class="section-eyebrow">لایسنس تجاری</span>
         <h2>پلن‌های لایسنس و ثبت سفارش</h2>
         <p>پلن مورد نظر را انتخاب کنید؛ قیمت‌ها مستقیماً از فایل تعرفه گیت‌هاب خوانده می‌شوند.</p>
       </div>
       <div class="plans-grid" id="plans-grid"></div>
       <div class="checkout-panel">
-        <div id="sel-summary" style="font-size:14px; font-weight:800; color:#34d399; margin-bottom:12px;"></div>
+        <div id="sel-summary" style="font-size:14px; font-weight:800; color:#34d399; margin-bottom:14px;"></div>
         <div class="field-grid">
           <div class="field">
             <label for="f-hwid">شناسه سخت‌افزاری سیستم (HWID)</label>
-            <input id="f-hwid" type="text" dir="ltr" placeholder="HWID-XXXX-XXXX-XXXX-XXXX" />
+            <input id="f-hwid" type="text" dir="ltr" class="mono" placeholder="HWID-XXXX-XXXX-XXXX-XXXX" />
           </div>
           <div class="field">
             <label for="f-contact">شماره تماس / ایتا / واتساپ یا ایمیل شما</label>
@@ -248,8 +424,8 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
             </select>
           </div>
         </div>
-        <div class="field"><label for="f-msg">متن آماده درخواست</label><textarea id="f-msg" rows="4" readonly></textarea></div>
-        <div id="f-card" style="background:#020617; border:1px dashed #334155; border-radius:12px; padding:10px 14px; margin-top:10px; font-size:12px;"></div>
+        <div class="field"><label for="f-msg">متن آماده درخواست</label><textarea id="f-msg" rows="4" readonly class="mono" style="font-size:12px;"></textarea></div>
+        <div id="f-card" style="background:#020617; border:1px dashed #334155; border-radius:12px; padding:12px 14px; margin-top:12px; font-size:12.5px;"></div>
         <div class="pay-buttons" id="f-btns"></div>
       </div>
     </section>
@@ -259,7 +435,7 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
       <div class="grid-2">
         <div class="card"><h3>آیا بدون اینترنت هم کار می‌کند؟</h3><p>بله؛ سرور روی کامپیوتر و اپ روی گوشی از طریق وای‌فای محلی یا کابل USB (با ابزار ADB داخلی) بدون نیاز به اینترنت کار می‌کنند.</p></div>
         <div class="card"><h3>سقف ارسال روزانه سیم‌کارت چقدر است؟</h3><p>برای جلوگیری از حساسیت اپراتور در ایران، پروفایل پیش‌فرض سقف ۴۵۰ پیامک در روز برای هر سیم‌کارت، ساعات سکوت ۲۲ تا ۸ صبح و Spintax را فعال می‌کند.</p></div>
-        <div class="card"><h3>چرا هنگام نصب فایل .exe اخطار Windows SmartScreen نمایش داده می‌شود؟</h3><p>به‌دلیل نداشتن گواهی دیجیتال گران‌قیمت مایکروسافت است؛ کافی است روی More info و سپس Run anyway کلیک کنید (کد SHA-256 برای اطمینان درج شده است).</p></div>
+        <div class="card"><h3>چرا هنگام نصب فایل .exe اخطار Windows SmartScreen نمایش داده می‌شود؟</h3><p>به‌دلیل نداشتن گواهی دیجیتال تجاری مایکروسافت است؛ کافی است روی More info و سپس Run anyway کلیک کنید (کد SHA-256 برای اطمینان درج شده است).</p></div>
         <div class="card"><h3>چطور درگاه API را به برنامه حسابداری وصل کنم؟</h3><p>در تب «برنامه‌های متصل به API» یک کلید بسازید و طبق نمونه کد cURL و مستندات زنده داخل برنامه، به آدرس محلی درخواست ارسال پیامک بزنید.</p></div>
       </div>
     </section>
@@ -267,15 +443,32 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
 
   <footer><div class="container">سامانه پیامک آفلاین شهروز — صفحه رسمی راهنما، دانلود و لایسنس</div></footer>
 
+  <div class="modal-backdrop" id="tut-modal">
+    <div class="modal-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <h3 id="tut-modal-title" style="margin:0; font-size:16px; font-weight:800;"></h3>
+        <button id="tut-close-btn" class="pill-btn" type="button" style="font-size:15px; padding:4px 11px;">×</button>
+      </div>
+      <div id="tut-media-wrap"></div>
+      <div id="tut-controls" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;" id="tut-step-pills"></div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button id="tut-play-btn" class="pill-btn active" type="button">❚❚ پخش خودکار</button>
+          <span id="tut-step-indicator" class="mono" style="font-size:12px; color:#cbd5e1;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function() {
       var data = {
         plans: [
-          { id: 'annual', name: 'لایسنس دائمی', priceToman: '25000000', priceUsd: '199', durationLabel: 'مادام العمر' },
-          { id: 'lifetime', name: 'لایسنس پنج ساله', priceToman: '4000000', priceUsd: '99', durationLabel: '1825' },
-          { id: 'plan_5074', name: 'لایسنس یک ساله', priceToman: '1000000', priceUsd: '39', durationLabel: '365' },
-          { id: 'plan_0189', name: 'لایسنس ۱ ماهه', priceToman: '100000', priceUsd: '9', durationLabel: '30' },
-          { id: 'plan_9567', name: 'پلن تست ۱۰ روزه', priceToman: '30000', priceUsd: '3', durationLabel: '10' }
+          { id: 'annual', name: 'لایسنس دائمی', badge: 'بهترین ارزش', priceToman: '25000000', priceUsd: '199', durationLabel: 'مادام العمر', features: { fa: ['ارسال و گوشی نامحدود', 'آپدیت مادام‌العمر', 'تمام پروفایل‌های قانونی و API'] } },
+          { id: 'lifetime', name: 'لایسنس پنج ساله', priceToman: '4000000', priceUsd: '99', durationLabel: '1825', features: { fa: ['۵ سال دسترسی کامل', 'مدیریت دوسیم‌کارت و Failover', 'پشتیبانی ویژه'] } },
+          { id: 'plan_5074', name: 'لایسنس یک ساله', badge: 'محبوب', priceToman: '1000000', priceUsd: '39', durationLabel: '365', features: { fa: ['۳۶۵ روز دسترسی کامل', 'ارسال اکسل و Spintax', 'درگاه REST API'] } },
+          { id: 'plan_0189', name: 'لایسنس ۱ ماهه', priceToman: '100000', priceUsd: '9', durationLabel: '30', features: { fa: ['۳۰ روز دسترسی کامل', 'تمام زبان‌ها و تقویم‌ها'] } },
+          { id: 'plan_9567', name: 'پلن تست ۱۰ روزه', priceToman: '30000', priceUsd: '3', durationLabel: '10', features: { fa: ['۱۰ روز تست کامل', 'آزمایش اتصال گوشی و دسکتاپ'] } }
         ],
         cardNumber: '6037991556847295', cardHolder: 'شهروز دادپور', bankName: 'بانک ملی ایران',
         supportPhone: '09387372770', supportWhatsapp: '989387372770', supportEitaa: '@shahroozsoft', supportTelegram: '',
@@ -286,8 +479,38 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
           windowsSha256: '1C84242503BCF6A33DDBA2192B8B2CF8FBE0C187CBE8AAB96DA6319CE8F406E8',
           androidApkUrl: 'https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk',
           androidSizeMb: '9.13'
-        }
+        },
+        tutorials: [
+          { id: 'connect', duration: '01:45', videoUrl: '', title: { fa: '۱. اتصال گوشی اندروید با وای‌فای (QR) و کابل USB' }, summary: { fa: 'نصب اپ موبایل، اسکن بارکد QR در وای‌فای یا اتصال کابل USB بدون پیش‌نیاز.' } },
+          { id: 'license', duration: '01:15', videoUrl: '', title: { fa: '۲. دریافت شناسه HWID، استعلام پلن و فعال‌سازی' }, summary: { fa: 'کپی شناسه سخت‌افزاری، انتخاب پلن و وارد کردن کد فعال‌سازی.' } },
+          { id: 'campaigns', duration: '02:30', videoUrl: '', title: { fa: '۳. ارسال انبوه اکسل، Spintax و انطباق قوانین کشورها' }, summary: { fa: 'بارگذاری فایل اکسل، ضداسپم Spintax و تنظیم ساعات سکوت و لغو ۱۱.' } },
+          { id: 'api', duration: '02:00', videoUrl: '', title: { fa: '۴. اتصال حسابداری و سایت با REST API و دوسیم‌کارت' }, summary: { fa: 'ساخت کلید API و مسیریابی هوشمند بین سیم‌کارت ۱ و ۲.' } }
+        ]
       };
+
+      var SCENES_FA = {
+        connect: [
+          { tag: 'بخش: اتصال گوشی', title: 'تولید بارکد QR یا اتصال کابل USB', desc: 'در پنل دسکتاپ وارد بخش «اتصال گوشی» شوید؛ کد QR شبکه محلی ساخته می‌شود و ابزار USB ADB به‌صورت خودکار آماده است.', badge: 'وای‌فای + USB آماده', rows: ['✓ تشخیص ابزار پرتابل platform-tools/adb.exe', '✓ تولید توکن جفت‌سازی امن ۱۵ دقیقه‌ای'] },
+          { tag: 'اپلیکیشن اندروید', title: 'اسکن بارکد QR با گوشی', desc: 'اپلیکیشن اندروید را باز کرده و دکمه «اسکن QR» را بزنید تا توکن امن بین گوشی و کامپیوتر ردوبدل شود.', badge: 'در حال اتصال...', rows: ['✓ تایید توکن محلی با سرور', '✓ ثبت سیم‌کارت ۱ و ۲ گوشی در پنل'] },
+          { tag: 'داشبورد زنده', title: 'نمایش باتری، آنتن و ارسال آماده', desc: 'از این لحظه درصد باتری، قدرت سیگنال، شمارنده سیم‌کارت و هشدار قطعی گوشی به‌صورت زنده فعال هستند.', badge: 'آنلاین · ۹۲٪ باتری', rows: ['✓ سیم‌کارت ۱ فعال · سقف روزانه ۴۵۰', '✓ جایگزینی خودکار Failover روشن'] }
+        ],
+        license: [
+          { tag: 'صفحه قفل لایسنس', title: 'کپی شناسه سخت‌افزاری (HWID)', desc: 'هر کامپیوتر یک شناسه سخت‌افزاری یکتا دارد. بالای صفحه می‌توانید زبان و حالت ایران یا بین‌المللی را انتخاب کنید.', badge: 'HWID-8F2A-91C4-...', rows: ['✓ پشتیبانی از ۵ زبان در صفحه لایسنس', '✓ انتخاب حالت ایران (تومان) یا جهانی'] },
+          { tag: 'ثبت سفارش / استعلام', title: 'انتخاب پلن و ارسال پیام آماده', desc: 'با کلیک روی دکمه واتساپ یا ایتا، نام پلن انتخابی و شناسه HWID به‌طور خودکار در متن درخواست قرار می‌گیرند.', badge: 'پلن ۱ ساله', rows: ['✓ دریافت نرخ روز از فید گیت‌هاب', '✓ کپی تک‌کلیک درخواست همراه HWID'] },
+          { tag: 'فعال‌سازی آنی', title: 'وارد کردن کد لایسنس و باز شدن برنامه', desc: 'کد ۱۶ کاراکتری یا کلید دیجیتال امضاشده را در کادر وارد کنید؛ اعتبارسنجی ۱۰۰٪ آفلاین روی سیستم انجام می‌شود.', badge: 'فعال شد 🛡️', rows: ['✓ امضای دیجیتال Ed25519 تأیید شد', '✓ تمام ماژول‌ها و API باز شدند'] }
+        ],
+        campaigns: [
+          { tag: 'ارسال گروهی اکسل', title: 'بارگذاری فایل .xlsx و تطبیق ستون‌ها', desc: 'فایل اکسل خود را انتخاب کنید تا ستون شماره موبایل، نام مشتری، متغیرها و تاریخ تولد به‌صورت هوشمند متصل شوند.', badge: '۲۰۰۰ ردیف آماده', rows: ['✓ پالایش شماره‌های نامعتبر', '✓ حذف خودکار شماره‌های لیست سیاه'] },
+          { tag: 'ضداسپم و زمان‌بندی', title: 'فعال‌سازی Spintax و تقویم شمسی/میلادی', desc: 'با {سلام|درود|وقت بخیر} متن پیامک را برای هر مخاطب متفاوت کنید و تاریخ ارسال را در تقویم انتخاب کنید.', badge: 'Spintax فعال', rows: ['✓ شمارش دقیق پارت فارسی (۷۰) و لاتین (۱۶۰)', '✓ برآورد هزینه تومانی و ارزی'] },
+          { tag: 'انطباق قوانین', title: 'تنظیم سقف روزانه، ساعات سکوت و لغو ۱۱', desc: 'با انتخاب پروفایل ایران، سقف ۴۵۰ پیامک/روز، سکوت ۲۲ تا ۸ و افزودن خودکار «لغو ۱۱» به لیست سیاه فعال می‌شوند.', badge: 'انطباق کامل ✓', rows: ['✓ زمان‌بندی خودکار پیام‌های غیرفوری در ساعات سکوت', '✓ لیست سیاه خودکار با لغو / STOP'] }
+        ],
+        api: [
+          { tag: 'برنامه‌های API', title: 'ایجاد کلید API با دسترسی محدود', desc: 'برای نرم‌افزار حسابداری یا سایت یک کلید با دسترسی‌های انتخابی (sms:send، otp، messages:read) بسازید.', badge: 'Scope: sms:send, otp', rows: ['✓ محدودسازی نرخ ارسال در دقیقه', '✓ گزارش مصرف و هزینه هر نرم‌افزار'] },
+          { tag: 'مسیریابی دوسیم‌کارت', title: 'تفکیک اپراتور یا پیش‌شماره اختصاصی', desc: 'تعیین کنید پیامک‌های همراه اول با سیم ۱ و ایرانسل با سیم ۲ ارسال شوند (یا در کشور دیگر بر اساس پیش‌شماره).', badge: 'تطبیق هوشمند اپراتور', rows: ['✓ سیم ۱: همراه اول', '✓ سیم ۲: ایرانسل (Failover آماده)'] },
+          { tag: 'گزارش تحویل واقعی', title: 'دریافت تاییدیه DELIVERED مخابراتی', desc: 'اپ اندروید گزارش رسیدن پیامک به گوشی گیرنده را از دکل دریافت کرده و در پنل دسکتاپ ثبت می‌کند.', badge: '200 OK · DELIVERED', rows: ['✓ ارسال نتیجه به Webhook محلی', '✓ به‌روزرسانی نمودار نرخ تحویل'] }
+        ]
+      };
+
       var qp = new URLSearchParams(window.location.search);
       var selId = qp.get('plan') || 'plan_5074';
       var useUsd = false;
@@ -300,9 +523,101 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
       function renderDownloads() {
         var dl = data.downloads || {};
         document.getElementById('dl-cards').innerHTML =
-          '<div class="card"><h3>🪟 فایل نصبی ویندوز (.exe)</h3><p style="margin-bottom:10px;">شامل سرور محلی، پنل وب و دسکتاپ الکترون و ADB پرتابل (ویندوز ۱۰ و ۱۱، ۶۴ بیت)</p><div style="font-size:12px; color:#38bdf8; margin-bottom:12px;">نسخه ' + (dl.version || '1.0.0') + ' · ' + (dl.windowsSizeMb || '239.27') + ' MB</div><a class="btn-primary" href="' + dl.windowsSetupUrl + '" target="_blank">⬇ دانلود نصبی ویندوز</a><div style="margin-top:8px; font-size:11px; color:#fcd34d;">اگر اخطار SmartScreen ظاهر شد: More info ← Run anyway را بزنید.</div><div style="margin-top:6px; font-size:10px; color:#64748b; direction:ltr; word-break:break-all; font-family:monospace;">SHA-256: ' + (dl.windowsSha256 || '') + '</div></div>' +
-          '<div class="card"><h3>📱 اپلیکیشن اندروید (.apk)</h3><p style="margin-bottom:10px;">نصب روی گوشی اندرویدی دوسیم‌کارت برای اتصال وای‌فای یا USB</p><div style="font-size:12px; color:#34d399; margin-bottom:12px;">نسخه ' + (dl.version || '1.0.0') + ' · ' + (dl.androidSizeMb || '9.13') + ' MB</div><a class="btn-secondary" style="border-color:rgba(16,185,129,0.45); color:#34d399;" href="' + dl.androidApkUrl + '" target="_blank">⬇ دانلود اپ موبایل</a></div>';
+          '<div class="card"><div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h3>فایل نصبی ویندوز (.exe)</h3><p style="margin-bottom:10px;">شامل سرور محلی، پنل وب و الکترون و ADB پرتابل (ویندوز ۱۰ و ۱۱، ۶۴ بیت)</p><div class="mono" style="font-size:12px; color:#60a5fa; font-weight:700; margin-bottom:14px;">v' + (dl.version || '1.0.0') + ' · ' + (dl.windowsSizeMb || '239.27') + ' MB</div><a class="btn-primary" href="' + dl.windowsSetupUrl + '" target="_blank">⬇ دانلود نصبی ویندوز (.exe)</a><div style="margin-top:10px; font-size:11.5px; color:#fcd34d;">اگر اخطار SmartScreen ظاهر شد: More info ← Run anyway را بزنید.</div><div class="mono" style="margin-top:8px; font-size:10px; color:#64748b; direction:ltr; word-break:break-all;">SHA-256: ' + (dl.windowsSha256 || '') + '</div></div>' +
+          '<div class="card"><div class="icon-box" style="background:rgba(16,185,129,0.12); border-color:rgba(16,185,129,0.3); color:#34d399;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>اپلیکیشن اندروید (.apk)</h3><p style="margin-bottom:10px;">نصب روی گوشی اندرویدی دوسیم‌کارت برای اتصال وای‌فای یا USB و گزارش تحویل</p><div class="mono" style="font-size:12px; color:#34d399; font-weight:700; margin-bottom:14px;">v' + (dl.version || '1.0.0') + ' · ' + (dl.androidSizeMb || '9.13') + ' MB</div><a class="btn-secondary" style="border-color:rgba(16,185,129,0.45); color:#34d399;" href="' + dl.androidApkUrl + '" target="_blank">⬇ دانلود اپ موبایل (.apk)</a></div>';
       }
+
+      function renderTutorials() {
+        var grid = document.getElementById('tutorials-grid');
+        grid.innerHTML = '';
+        (data.tutorials || []).forEach(function(item) {
+          var scenes = SCENES_FA[item.id] || SCENES_FA.connect;
+          var s = scenes[0];
+          var title = (item.title && (item.title.fa || item.title.en)) || item.id;
+          var summary = (item.summary && (item.summary.fa || item.summary.en)) || '';
+          var previewHtml =
+            '<div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; color:#94a3b8; border-bottom:1px solid rgba(148,163,184,0.14); padding-bottom:6px;">' +
+              '<span style="color:#60a5fa; font-weight:700;">' + s.tag + '</span>' +
+              '<span style="color:#34d399; font-weight:700;">' + s.badge + '</span>' +
+            '</div>' +
+            '<div style="margin:10px 0;">' +
+              '<div style="font-size:13px; font-weight:800; color:#fff; margin-bottom:6px;">' + s.title + '</div>' +
+              s.rows.map(function(r) { return '<div style="font-size:11px; color:#cbd5e1; background:rgba(15,23,42,0.85); border:1px solid rgba(148,163,184,0.14); border-radius:7px; padding:4px 8px; margin-bottom:4px;">' + r + '</div>'; }).join('') +
+            '</div>' +
+            '<div class="wt-bar"><div class="wt-bar-fill" style="width:40%;"></div></div>';
+
+          var card = document.createElement('div');
+          card.className = 'card tut-card';
+          card.innerHTML =
+            '<div>' +
+              '<div class="tut-stage">' + previewHtml + '<div class="tut-overlay-play"><span class="play-btn-badge">▶ مشاهده آموزش</span></div><span class="dur-chip mono">' + (item.duration || '01:30') + '</span></div>' +
+              '<h3>' + title + '</h3><p style="margin-bottom:14px;">' + summary + '</p>' +
+            '</div>' +
+            '<div><button type="button" class="pill-btn active">▶ مشاهده آموزش تعاملی</button></div>';
+          card.querySelector('.tut-stage').onclick = function() { openModal(item, title); };
+          card.querySelector('button').onclick = function() { openModal(item, title); };
+          grid.appendChild(card);
+        });
+      }
+
+      var wtTimer = 0, wtPlaying = true, wtIdx = 0, wtScenes = SCENES_FA.connect;
+      function stopWt() { if (wtTimer) { clearInterval(wtTimer); wtTimer = 0; } }
+      function renderStep() {
+        var step = wtScenes[wtIdx] || wtScenes[0];
+        var pct = Math.round(((wtIdx + 1) / wtScenes.length) * 100);
+        document.getElementById('tut-media-wrap').innerHTML =
+          '<div class="walkthrough-stage">' +
+            '<div>' +
+              '<div style="font-size:11px; color:#60a5fa; font-weight:700; margin-bottom:6px;">مرحله ' + (wtIdx + 1) + ' از ' + wtScenes.length + ' · ' + step.tag + '</div>' +
+              '<h4 style="margin:0 0 10px; font-size:19px; font-weight:800; color:#fff;">' + step.title + '</h4>' +
+              '<p style="margin:0 0 14px; font-size:13.5px; color:#cbd5e1;">' + step.desc + '</p>' +
+              '<div class="wt-bar"><div class="wt-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '</div>' +
+            '<div class="wt-screen">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(148,163,184,0.18); padding-bottom:8px; margin-bottom:12px;">' +
+                '<span style="font-size:11px; color:#94a3b8;">نمای شبیه‌ساز برنامه</span>' +
+                '<span style="font-size:11px; color:#34d399; font-weight:700;">' + step.badge + '</span>' +
+              '</div>' +
+              step.rows.map(function(r) { return '<div style="background:#020617; border:1px solid #1e293b; border-radius:9px; padding:10px 12px; margin-bottom:8px; font-size:12px; color:#e2e8f0;">' + r + '</div>'; }).join('') +
+            '</div>' +
+          '</div>';
+
+        var pills = document.getElementById('tut-step-pills');
+        pills.innerHTML = '';
+        wtScenes.forEach(function(_, idx) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'pill-btn' + (idx === wtIdx ? ' active' : '');
+          b.textContent = 'مرحله ' + (idx + 1);
+          b.onclick = function() { wtIdx = idx; renderStep(); };
+          pills.appendChild(b);
+        });
+        document.getElementById('tut-step-indicator').textContent = (wtIdx + 1) + ' / ' + wtScenes.length;
+      }
+
+      function openModal(item, title) {
+        stopWt();
+        document.getElementById('tut-modal-title').textContent = title;
+        var wrap = document.getElementById('tut-media-wrap');
+        var controls = document.getElementById('tut-controls');
+        if (item.videoUrl && item.videoUrl.trim()) {
+          controls.style.display = 'none';
+          var u = item.videoUrl.trim();
+          wrap.innerHTML = /youtube\.com|youtu\.be|aparat\.com/i.test(u)
+            ? '<iframe src="' + u + '" style="width:100%; aspect-ratio:16/9; border:none; border-radius:14px;" allowfullscreen></iframe>'
+            : '<video src="' + u + '" controls autoplay style="width:100%; aspect-ratio:16/9; border-radius:14px; background:#000;"></video>';
+        } else {
+          controls.style.display = 'flex';
+          wtScenes = SCENES_FA[item.id] || SCENES_FA.connect;
+          wtIdx = 0; wtPlaying = true;
+          document.getElementById('tut-play-btn').textContent = '❚❚ پخش خودکار';
+          renderStep();
+          wtTimer = setInterval(function() { if (!wtPlaying) return; wtIdx = (wtIdx + 1) % wtScenes.length; renderStep(); }, 3800);
+        }
+        document.getElementById('tut-modal').style.display = 'flex';
+      }
+
+      document.getElementById('tut-play-btn').onclick = function() { wtPlaying = !wtPlaying; this.textContent = wtPlaying ? '❚❚ پخش خودکار' : '▶ متوقف'; };
+      document.getElementById('tut-close-btn').onclick = function() { stopWt(); document.getElementById('tut-modal').style.display = 'none'; document.getElementById('tut-media-wrap').innerHTML = ''; };
 
       function renderPlans() {
         var plans = data.plans || [];
@@ -314,9 +629,15 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
           var pName = (p.nameI18n && p.nameI18n.fa) || p.name;
           var priceStr = useUsd ? ('$' + Number(p.priceUsd || 0).toLocaleString('en-US') + ' USD') : (Number(p.priceToman || 0).toLocaleString('fa-IR') + ' تومان');
           var dur = /^\d+$/.test(String(p.durationLabel || '').trim()) ? (Number(p.durationLabel).toLocaleString('fa-IR') + ' روز') : (p.durationLabel || '');
+          var feats = (p.features && p.features.fa) || [];
           var d = document.createElement('div');
           d.className = 'plan-card' + (p.id === selId ? ' selected' : '');
-          d.innerHTML = '<div style="font-weight:800; font-size:14px;">' + pName + '</div><div class="plan-price">' + priceStr + '</div><div style="font-size:12px; color:#94a3b8;">' + dur + '</div>';
+          d.innerHTML =
+            (p.badge ? '<span class="plan-ribbon">' + (p.badge === 'Popular' ? 'محبوب' : p.badge === 'Best Value' ? 'بهترین ارزش' : p.badge) + '</span>' : '') +
+            '<div style="font-weight:800; font-size:14px;">' + pName + '</div>' +
+            '<div class="plan-price">' + priceStr + '</div>' +
+            '<div style="font-size:12px; color:#94a3b8;">' + dur + '</div>' +
+            (feats.length ? '<ul style="margin:10px 0 0; padding:0; list-style:none; font-size:11.5px; color:#cbd5e1;">' + feats.map(function(f) { return '<li style="margin-bottom:4px;">✓ ' + f + '</li>'; }).join('') + '</ul>' : '');
           d.onclick = function() { selId = p.id; renderPlans(); };
           grid.appendChild(d);
         });
@@ -333,7 +654,7 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
         elMsg.value = txt;
 
         document.getElementById('f-card').innerHTML = data.cardNumber
-          ? '💳 شماره کارت: <strong style="color:#38bdf8; font-family:monospace; direction:ltr; display:inline-block;">' + data.cardNumber.replace(/(\d{4})/g, '$1 ').trim() + '</strong> — به نام ' + (data.cardHolder || '') + ' (' + (data.bankName || '') + ')'
+          ? '💳 شماره کارت: <strong class="mono" style="color:#38bdf8; direction:ltr; display:inline-block;">' + data.cardNumber.replace(/(\d{4})/g, '$1 ').trim() + '</strong> — به نام ' + (data.cardHolder || '') + ' (' + (data.bankName || '') + ')'
           : '';
 
         var btns = document.getElementById('f-btns');
@@ -358,12 +679,19 @@ curl -X POST "http://127.0.0.1:3000/api/v1/messages/send" \
         btns.appendChild(cp);
       }
 
+      document.getElementById('copy-curl-btn').onclick = function() {
+        var btn = this;
+        navigator.clipboard.writeText(document.getElementById('curl-snippet').textContent).then(function() {
+          btn.textContent = '✓ کپی شد!'; setTimeout(function() { btn.textContent = 'کپی دستور cURL'; }, 2000);
+        });
+      };
       document.getElementById('currency-btn').onclick = function() { useUsd = !useUsd; renderPlans(); };
       [elHwid, elContact, elPref].forEach(function(e) { e.addEventListener('input', renderPlans); e.addEventListener('change', renderPlans); });
       renderDownloads();
+      renderTutorials();
       renderPlans();
       fetch('./pricing.json?t=' + Date.now()).then(function(r) { return r.ok ? r.json() : null; }).then(function(j) {
-        if (j && j.plans) { data = j; renderDownloads(); renderPlans(); }
+        if (j && j.plans) { data = j; renderDownloads(); renderTutorials(); renderPlans(); }
       }).catch(function() {});
     })();
   </script>
