@@ -1,0 +1,211 @@
+{
+  "updatedAt": "2026-12-06T15:30:00Z",
+  "productName": {
+    "en": "Shahrooz Offline SMS Gateway",
+    "fa": "سامانه پیامک آفلاین شهروز",
+    "ar": "بوابة الرسائل النصية غير المتصلة",
+    "tr": "Shahrooz Çevrimdışı SMS Ağ Geçidi",
+    "ckb": "دەروازەی پەیامی ئۆفلاین"
+  },
+  "edition": {
+    "en": "Commercial Unlimited Edition",
+    "fa": "نسخه تجاری آفلاین (نامحدود)",
+    "ar": "الإصدار التجاري غير المحدود",
+    "tr": "Ticari Sınırsız Sürüm",
+    "ckb": "وەشانی بازرگانی بێ سنوور"
+  },
+  "priceToman": "1200000",
+  "priceUsd": "39",
+  "plans": [
+    {
+      "id": "annual",
+      "name": "لایسنس دائمی",
+      "nameI18n": {
+        "en": "Lifetime License",
+        "fa": "لایسنس دائمی",
+        "ar": "ترخيص مدى الحياة",
+        "tr": "Ömür Boyu Lisans",
+        "ckb": "مۆڵەتی هەمیشەیی"
+      },
+      "badge": "Best Value",
+      "priceToman": "25000000",
+      "priceUsd": "199",
+      "durationLabel": "مادام العمر",
+      "features": {
+        "en": ["Unlimited SMS & devices", "Lifetime updates", "All compliance presets & API"],
+        "fa": ["ارسال و گوشی نامحدود", "آپدیت مادام‌العمر", "تمام پروفایل‌های قانونی و API"]
+      },
+      "cryptoUrl": "",
+      "cardGatewayUrl": ""
+    },
+    {
+      "id": "lifetime",
+      "name": "لایسنس پنج ساله",
+      "nameI18n": {
+        "en": "5-Year License",
+        "fa": "لایسنس پنج ساله",
+        "ar": "ترخيص 5 سنوات",
+        "tr": "5 Yıllık Lisans",
+        "ckb": "مۆڵەتی ٥ ساڵە"
+      },
+      "priceToman": "4000000",
+      "priceUsd": "99",
+      "durationLabel": "1825",
+      "features": {
+        "en": ["5-year full commercial access", "Dual-SIM & smart failover", "Priority support"],
+        "fa": ["۵ سال دسترسی کامل تجاری", "مدیریت دوسیم‌کارت و Failover", "پشتیبانی ویژه"]
+      },
+      "cryptoUrl": "",
+      "cardGatewayUrl": ""
+    },
+    {
+      "id": "plan_5074",
+      "name": "لایسنس یک ساله",
+      "nameI18n": {
+        "en": "1-Year License",
+        "fa": "لایسنس یک ساله",
+        "ar": "ترخيص سنة واحدة",
+        "tr": "1 Yıllık Lisans",
+        "ckb": "مۆڵەتی ١ ساڵە"
+      },
+      "badge": "Popular",
+      "priceToman": "1000000",
+      "priceUsd": "39",
+      "durationLabel": "365",
+      "features": {
+        "en": ["365 days full access", "Excel bulk campaigns & Spintax", "Local REST API + Webhooks"],
+        "fa": ["۳۶۵ روز دسترسی کامل", "ارسال انبوه اکسل و Spintax", "درگاه REST API و وب‌هوک"]
+      },
+      "cryptoUrl": "",
+      "cardGatewayUrl": ""
+    },
+    {
+      "id": "plan_0189",
+      "name": "لایسنس 1ماهه",
+      "nameI18n": {
+        "en": "1-Month License",
+        "fa": "لایسنس ۱ ماهه",
+        "ar": "ترخيص شهر واحد",
+        "tr": "1 Aylık Lisans",
+        "ckb": "مۆڵەتی ١ مانگە"
+      },
+      "priceToman": "100000",
+      "priceUsd": "9",
+      "durationLabel": "30",
+      "features": {
+        "en": ["30 days full gateway access", "All global languages & calendars"],
+        "fa": ["۳۰ روز دسترسی کامل", "تمام زبان‌ها و تقویم‌های جهانی"]
+      },
+      "cryptoUrl": "",
+      "cardGatewayUrl": ""
+    },
+    {
+      "id": "plan_9567",
+      "name": "پلن تست 10 روز",
+      "nameI18n": {
+        "en": "10-Day Evaluation",
+        "fa": "پلن تست ۱۰ روزه",
+        "ar": "تجربة 10 أيام",
+        "tr": "10 Günlük Deneme",
+        "ckb": "تاقیکردنەوەی ١٠ ڕۆژە"
+      },
+      "priceToman": "30000",
+      "priceUsd": "3",
+      "durationLabel": "10",
+      "features": {
+        "en": ["10 days evaluation", "Test Android bridge + desktop"],
+        "fa": ["۱۰ روز تست کامل", "آزمایش اتصال گوشی و دسکتاپ"]
+      },
+      "cryptoUrl": "",
+      "cardGatewayUrl": ""
+    }
+  ],
+  "cardNumber": "6037991556847295",
+  "cardHolder": "شهروز دادپور",
+  "bankName": "بانک ملی ایران",
+  "shabaNumber": "IR120170000000123456789012",
+  "websiteCheckoutUrl": "",
+  "internationalCheckoutUrl": "https://shdpoor-alt.github.io/shahrooz-sms-gateway/",
+  "pricingFeedUrl": "https://shdpoor-alt.github.io/shahrooz-sms-gateway/pricing.json",
+  "supportPhone": "09387372770",
+  "supportWhatsapp": "989387372770",
+  "supportEitaa": "@shahroozsoft",
+  "supportTelegram": "",
+  "supportBale": "",
+  "supportEmail": "",
+  "paymentMethods": {
+    "directOrder": {
+      "enabled": true,
+      "acceptedNote": {
+        "en": "Direct order via WhatsApp / Telegram / Email (USDT Crypto, PayPal, Wise, or direct arrangement)",
+        "fa": "ثبت سفارش مستقیم از طریق واتساپ / تلگرام / ایتا (تتر یا هماهنگی مستقیم)"
+      }
+    },
+    "cryptoGateway": {
+      "enabled": false,
+      "providerName": "NOWPayments / Cryptomus",
+      "fallbackUrl": "",
+      "note": "Set enabled: true and put per-plan cryptoUrl or fallbackUrl to turn on automatic crypto checkout buttons."
+    },
+    "cardGateway": {
+      "enabled": false,
+      "providerName": "Lemon Squeezy / Gumroad / Stripe",
+      "fallbackUrl": "",
+      "note": "Set enabled: true and put per-plan cardGatewayUrl or fallbackUrl to turn on Visa/Mastercard checkout buttons."
+    }
+  },
+  "tutorials": [
+    {
+      "id": "connect",
+      "duration": "01:45",
+      "videoUrl": "",
+      "title": {
+        "en": "1. Connect Android Phone (Wi-Fi QR & USB ADB)",
+        "fa": "۱. اتصال گوشی اندروید با Wi-Fi (QR) و کابل USB"
+      },
+      "summary": {
+        "en": "Install the Android companion APK, scan the pairing QR code on your local Wi-Fi or plug in via portable USB ADB in under 2 minutes.",
+        "fa": "نصب اپلیکیشن اندروید، اسکن کد QR در شبکه وای‌فای یا اتصال مستقیم با کابل USB و ADB پرتابل در کمتر از ۲ دقیقه."
+      }
+    },
+    {
+      "id": "license",
+      "duration": "01:15",
+      "videoUrl": "",
+      "title": {
+        "en": "2. License Activation, HWID & Plan Inquiry",
+        "fa": "۲. فعال‌سازی لایسنس، شناسه HWID و استعلام پلن"
+      },
+      "summary": {
+        "en": "Copy your unique Hardware ID, select your license duration, complete checkout or social inquiry, and paste your 16-char or signed key.",
+        "fa": "کپی شناسه سخت‌افزاری، انتخاب پلن، ارسال سفارش یا استعلام سریع و وارد کردن کلید فعال‌سازی دائمی یا دوره‌ای."
+      }
+    },
+    {
+      "id": "campaigns",
+      "duration": "02:30",
+      "videoUrl": "",
+      "title": {
+        "en": "3. Excel Bulk SMS, Spintax & Country Compliance",
+        "fa": "۳. ارسال انبوه اکسل، Spintax و انطباق قانونی کشورها"
+      },
+      "summary": {
+        "en": "Import .xlsx contact sheets, use Spintax to rotate phrasing, schedule in Gregorian or Jalali calendar, and apply UK/EU/Spain/Brazil/US/Iran compliance presets.",
+        "fa": "بارگذاری اکسل، استفاده از Spintax برای ضداسپم، زمان‌بندی میلادی یا شمسی و اعمال قوانین ساعات سکوت و لغو اشتراک کشورها."
+      }
+    },
+    {
+      "id": "api",
+      "duration": "02:00",
+      "videoUrl": "",
+      "title": {
+        "en": "4. Connect Accounting, CRM & Apps via REST API",
+        "fa": "۴. اتصال نرم‌افزارهای حسابداری، CRM و سایت با REST API"
+      },
+      "summary": {
+        "en": "Create scoped API keys (sms:send, otp, messages:read), test live endpoints, and set dual-SIM carrier or prefix routing rules.",
+        "fa": "ساخت کلید API با دسترسی محدود، تست زنده وب‌سرویس و تنظیم مسیریابی هوشمند دو سیم‌کارت بر اساس پیش‌شماره."
+      }
+    }
+  ]
+}

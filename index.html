@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahrooz Offline SMS Gateway — Commercial Licensing & Video Guide</title>
+  <meta name="description" content="Turn your Android phone into an offline dual-SIM SMS gateway and REST API server. Multi-country compliance, Gregorian & Jalali calendars, Excel bulk campaigns, and instant HWID licensing." />
+  <style>
+    :root {
+      --bg: #060b18;
+      --surface: #0f172a;
+      --surface-2: #162038;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #4f46e5;
+      --accent: #06b6d4;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(79,70,229,0.18), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(6,182,212,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 11, 24, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: #ffffff; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .pill-btn.active { background: rgba(79,70,229,0.28); border-color: #6366f1; color: #ffffff; }
+    .hero { padding: 54px 0 36px; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(6,182,212,0.12); border: 1px solid rgba(6,182,212,0.35);
+      color: #67e8f9; font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(26px, 4vw, 42px); line-height: 1.25; margin: 0 0 14px; font-weight: 900; }
+    .hero p { max-width: 760px; margin: 0 auto 24px; color: var(--muted); font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4338ca); color: #fff; border: none;
+      padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none;
+      box-shadow: 0 8px 22px rgba(79,70,229,0.35);
+    }
+    .btn-secondary {
+      background: var(--surface); color: #e2e8f0; border: 1px solid var(--border);
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+    }
+    .section { padding: 40px 0; }
+    .section-head { text-align: center; margin-bottom: 28px; }
+    .section-head h2 { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .card {
+      background: linear-gradient(165deg, rgba(22,32,56,0.85), rgba(15,23,42,0.95));
+      border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .plan-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan-card.selected {
+      border-color: #6366f1; background: rgba(79,70,229,0.16);
+      box-shadow: 0 0 0 1px #6366f1, 0 12px 30px rgba(79,70,229,0.2);
+    }
+    .plan-price { font-size: 24px; font-weight: 900; color: #34d399; margin: 10px 0 4px; }
+    .plan-dur { font-size: 12px; color: var(--muted); }
+    .plan-list { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; color: #cbd5e1; }
+    .plan-list li { margin-bottom: 4px; }
+    .checkout-panel {
+      background: var(--surface); border: 1px solid rgba(99,102,241,0.35); border-radius: 20px; padding: 24px;
+    }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: #020617; border: 1px solid #334155; color: #f8fafc;
+      border-radius: 10px; padding: 10px 12px; font-size: 13px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #6366f1; }
+    .pay-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .pay-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 800;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    }
+    .tut-thumb {
+      position: relative; height: 150px; border-radius: 12px; margin-bottom: 12px;
+      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      border: 1px solid rgba(99,102,241,0.3); display: grid; place-items: center; overflow: hidden; cursor: pointer;
+    }
+    .play-circle {
+      width: 52px; height: 52px; border-radius: 50%; background: rgba(79,70,229,0.92);
+      display: grid; place-items: center; color: #fff; font-size: 20px; box-shadow: 0 6px 20px rgba(79,70,229,0.5);
+    }
+    .dur-chip {
+      position: absolute; bottom: 8px; right: 8px; background: rgba(2,6,23,0.85);
+      color: #e2e8f0; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; font-family: monospace;
+    }
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,0.88);
+      backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      width: 100%; max-width: 820px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; color: var(--text);
+    }
+    canvas.demo-screen { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 12px; background: #020617; border: 1px solid #334155; display: block; }
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0; text-align: center;
+      font-size: 12px; color: var(--muted); margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">📡</div>
+        <span id="ui-brand">Shahrooz SMS Gateway</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features" id="nav-features">Features</a>
+        <a href="#tutorials" id="nav-tutorials">Video Tutorials</a>
+        <a href="#pricing" id="nav-pricing">Plans & Buy</a>
+      </nav>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <div class="lang-bar" id="lang-bar"></div>
+        <button id="currency-toggle" class="pill-btn" type="button"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge" id="ui-hero-badge">Zero Cloud Fees · Dual-SIM Android Bridge · Global Ready</div>
+      <h1 id="ui-hero-title">Turn Any Android Phone Into a Private SMS Gateway &amp; REST API Server</h1>
+      <p id="ui-hero-desc"></p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-primary" id="ui-cta-buy">Choose License Plan</a>
+        <a href="#tutorials" class="btn-secondary" id="ui-cta-watch">Watch Video Guides</a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <h2 id="ui-feat-title">Built for Local Reliability &amp; Worldwide Deployment</h2>
+        <p id="ui-feat-sub"></p>
+      </div>
+      <div class="grid-3" id="features-grid"></div>
+    </section>
+
+    <!-- Video Tutorials & Interactive Demos -->
+    <section class="section" id="tutorials">
+      <div class="section-head">
+        <h2 id="ui-tut-title">Step-by-Step Video Tutorials &amp; Interactive Walkthroughs</h2>
+        <p id="ui-tut-sub"></p>
+      </div>
+      <div class="grid-2" id="tutorials-grid"></div>
+    </section>
+
+    <!-- Pricing & Multi-Method Checkout -->
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <h2 id="ui-price-title">Commercial License Plans &amp; Instant Checkout</h2>
+        <p id="ui-price-sub"></p>
+      </div>
+
+      <div class="plans-grid" id="plans-grid"></div>
+
+      <div class="checkout-panel">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+          <div>
+            <h3 id="ui-checkout-title" style="margin:0; font-size:17px;">Complete License Order</h3>
+            <div id="ui-selected-summary" style="font-size:13px; color:#34d399; font-weight:700; margin-top:3px;"></div>
+          </div>
+          <div id="ui-feed-status" style="font-size:11px; color:#94a3b8;"></div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label id="lbl-hwid" for="inp-hwid">Machine Hardware ID (HWID)</label>
+            <input id="inp-hwid" type="text" dir="ltr" placeholder="HWID-XXXX-XXXX-XXXX-XXXX" />
+          </div>
+          <div class="field">
+            <label id="lbl-contact" for="inp-contact">Your WhatsApp / Telegram / Phone / Email</label>
+            <input id="inp-contact" type="text" dir="ltr" placeholder="+4477... or @username or email" />
+          </div>
+          <div class="field">
+            <label id="lbl-pref" for="inp-pref">Preferred Payment Method</label>
+            <select id="inp-pref">
+              <option value="Direct / USDT Crypto">Direct Order (USDT Crypto / Direct Transfer)</option>
+              <option value="PayPal / Wise">PayPal / Wise (via Support)</option>
+              <option value="Iran Shetab Card">Iran Shetab Card-to-Card (Toman)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label id="lbl-msg" for="inp-order-preview">Generated Order / Activation Request</label>
+          <textarea id="inp-order-preview" rows="4" readonly dir="auto" style="font-family:monospace; font-size:12px;"></textarea>
+        </div>
+
+        <div id="iran-card-box" style="display:none; background:#020617; border:1px dashed #334155; border-radius:12px; padding:12px; margin-bottom:12px; font-size:12px;"></div>
+
+        <!-- Payment Action Buttons (Method 1 Active + Method 2 Crypto + Method 3 Card Ready) -->
+        <div class="pay-buttons" id="pay-buttons"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span id="ui-footer-text"></span>
+    </div>
+  </footer>
+
+  <!-- Tutorial Modal Player (Plays real videoUrl if configured, or built-in HTML5 Canvas Animated Demo) -->
+  <div class="modal-backdrop" id="tut-modal">
+    <div class="modal-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <h3 id="tut-modal-title" style="margin:0; font-size:16px;"></h3>
+        <button id="tut-close-btn" class="pill-btn" type="button" style="font-size:14px; padding:4px 10px;">×</button>
+      </div>
+      <div id="tut-media-wrap">
+        <canvas id="tut-canvas" class="demo-screen" width="800" height="450"></canvas>
+      </div>
+      <div id="tut-controls" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button id="tut-play-btn" class="pill-btn active" type="button">▶ Play / Pause</button>
+          <span id="tut-step-indicator" style="font-size:12px; color:#cbd5e1; font-weight:700;"></span>
+        </div>
+        <div id="tut-caption" style="font-size:12px; color:#7dd3fc;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var FALLBACK_PRICING = {
+        updatedAt: '2026-12-06T15:30:00Z',
+        plans: [
+          { id: 'annual', name: 'لایسنس دائمی', nameI18n: { en: 'Lifetime License', fa: 'لایسنس دائمی', ar: 'ترخيص مدى الحياة', tr: 'Ömür Boyu Lisans', ckb: 'مۆڵەتی هەمیشەیی' }, priceToman: '25000000', priceUsd: '199', durationLabel: 'مادام العمر' },
+          { id: 'lifetime', name: 'لایسنس پنج ساله', nameI18n: { en: '5-Year License', fa: 'لایسنس پنج ساله', ar: 'ترخيص 5 سنوات', tr: '5 Yıllık Lisans', ckb: 'مۆڵەتی ٥ ساڵە' }, priceToman: '4000000', priceUsd: '99', durationLabel: '1825' },
+          { id: 'plan_5074', name: 'لایسنس یک ساله', nameI18n: { en: '1-Year License', fa: 'لایسنس یک ساله', ar: 'ترخيص سنة واحدة', tr: '1 Yıllık Lisans', ckb: 'مۆڵەتی ١ ساڵە' }, priceToman: '1000000', priceUsd: '39', durationLabel: '365' },
+          { id: 'plan_0189', name: 'لایسنس 1ماهه', nameI18n: { en: '1-Month License', fa: 'لایسنس ۱ ماهه', ar: 'ترخيص شهر واحد', tr: '1 Aylık Lisans', ckb: 'مۆڵەتی ١ مانگە' }, priceToman: '100000', priceUsd: '9', durationLabel: '30' },
+          { id: 'plan_9567', name: 'پلن تست 10 روز', nameI18n: { en: '10-Day Evaluation', fa: 'پلن تست ۱۰ روزه', ar: 'تجربة 10 أيام', tr: '10 Günlük Deneme', ckb: 'تاقیکردنەوەی ١٠ ڕۆژە' }, priceToman: '30000', priceUsd: '3', durationLabel: '10' }
+        ],
+        supportPhone: '09387372770',
+        supportWhatsapp: '989387372770',
+        supportEitaa: '@shahroozsoft',
+        supportTelegram: '',
+        supportEmail: '',
+        cardNumber: '6037991556847295',
+        cardHolder: 'شهروز دادپور',
+        bankName: 'بانک ملی ایران',
+        paymentMethods: { directOrder: { enabled: true }, cryptoGateway: { enabled: false }, cardGateway: { enabled: false } },
+        tutorials: [
+          { id: 'connect', duration: '01:45', videoUrl: '', title: { en: '1. Connect Android Phone (Wi-Fi QR & USB ADB)', fa: '۱. اتصال گوشی اندروید با Wi-Fi و کابل USB' }, summary: { en: 'Pair Android bridge via QR scan or zero-setup portable USB ADB.', fa: 'اتصال گوشی اندروید با اسکن QR یا کابل USB بدون پیش‌نیاز.' } },
+          { id: 'license', duration: '01:15', videoUrl: '', title: { en: '2. License Activation, HWID & Plan Inquiry', fa: '۲. فعال‌سازی لایسنس، HWID و استعلام پلن' }, summary: { en: 'Copy your HWID, choose a plan, order directly, and unlock instantly.', fa: 'کپی شناسه سخت‌افزاری، انتخاب پلن و وارد کردن کلید فعال‌سازی.' } },
+          { id: 'campaigns', duration: '02:30', videoUrl: '', title: { en: '3. Excel Bulk SMS, Spintax & Country Compliance', fa: '۳. ارسال انبوه اکسل، Spintax و قوانین کشورها' }, summary: { en: 'Excel mail merge, anti-spam Spintax, and UK/EU/BR/ES/US/Iran compliance presets.', fa: 'ارسال اکسل، ضداسپم Spintax و اعمال تنظیمات قانونی کشورها.' } },
+          { id: 'api', duration: '02:00', videoUrl: '', title: { en: '4. REST API, Dual-SIM & Accounting Integration', fa: '۴. درگاه REST API، دوسیم‌کارت و اتصال حسابداری' }, summary: { en: 'Integrate ERP/CRM apps via scoped API keys and smart prefix SIM routing.', fa: 'اتصال نرم‌افزارهای حسابداری و مدیریت هوشمند دو سیم‌کارت.' } }
+        ]
+      };
+
+      var COPY = {
+        en: {
+          dir: 'ltr', locale: 'en-US',
+          brand: 'Shahrooz SMS Gateway',
+          navFeatures: 'Features', navTutorials: 'Video Tutorials', navPricing: 'Plans & Buy',
+          heroBadge: 'Zero Cloud Fees · Dual-SIM Android Bridge · International Ready',
+          heroTitle: 'Turn Any Android Phone Into Your Private SMS Gateway & REST API Server',
+          heroDesc: 'Run bulk campaigns, transactional OTPs, two-way SMS inbox, and local REST API integrations directly from your Windows desktop and Android phone — with Gregorian & Jalali calendars, E.164 support, and built-in country compliance rules.',
+          ctaBuy: 'Choose Plan & Order', ctaWatch: 'Watch Video Walkthroughs',
+          featTitle: 'Built for Local Reliability & Worldwide Deployment',
+          featSub: 'No monthly third-party SMS gateway markups. Pay only your SIM carrier rates.',
+          features: [
+            ['📱 Dual-SIM Smart Failover', 'Route SMS via custom carrier prefixes, round-robin, hourly/daily limits, and circuit breaker protection.'],
+            ['🌍 Multi-Country Compliance', 'One-click presets for UK/EU (GDPR), Spain (LSSI), Brazil (LGPD), US/CA (TCPA), Turkey (İYS), GCC & Iran.'],
+            ['📅 Dual Calendar & Currencies', 'Full Gregorian and Jalali calendars, E.164 international validation (+44, +34, +55, +1), USD/EUR/GBP/BRL/TRY/Toman.'],
+            ['🔌 Portable USB ADB & Wi-Fi QR', 'Connect Android over local Wi-Fi QR pairing or bundled portable USB ADB without installing Android Studio.'],
+            ['📊 Excel Import & Spintax', 'Import .xlsx/.csv sheets with smart column mapping, personalized variables, and anti-spam Spintax variation.'],
+            ['⚙️ Scoped REST API & Webhooks', 'Connect accounting software, CRMs, or custom apps via REST API, OTP endpoint, and real-time delivery tracking (DELIVERED).']
+          ],
+          tutTitle: 'Video Tutorials & Interactive Demos',
+          tutSub: 'Watch step-by-step interactive walkthroughs (supports direct MP4 / YouTube video streams when uploaded).',
+          watchBtn: '▶ Watch Walkthrough',
+          priceTitle: 'Commercial License Plans & Instant Order',
+          priceSub: 'Select a duration plan below. Prices sync directly with this repository’s live pricing feed.',
+          checkoutTitle: 'Order & License Activation Request',
+          lblHwid: 'Machine Hardware ID (HWID)',
+          lblContact: 'Your WhatsApp / Telegram / Phone / Email',
+          lblPref: 'Preferred Payment Method',
+          lblMsg: 'Order Message Sent to Sales / Activation Team',
+          btnWa: '💬 Order via WhatsApp (Fastest)',
+          btnTg: '✈️ Open Telegram',
+          btnEitaa: '🟠 Open Eitaa',
+          btnEmail: '✉️ Send Email',
+          btnCopy: '📋 Copy Order Details',
+          btnCrypto: '₿ Pay Automatically via Crypto Gateway',
+          btnCard: '💳 Pay with Card (Visa / Mastercard)',
+          copied: '✓ Copied to clipboard!',
+          toman: 'Toman', usd: 'USD',
+          perm: 'Lifetime / No Expiry', days: '{d} Days',
+          currencyBtnUsd: '💵 USD ($)', currencyBtnToman: '🇮🇷 Toman',
+          footer: 'Shahrooz Offline SMS Gateway — Official GitHub Pages Licensing & Documentation Store'
+        },
+        fa: {
+          dir: 'rtl', locale: 'fa-IR',
+          brand: 'سامانه پیامک شهروز',
+          navFeatures: 'امکانات', navTutorials: 'فیلم‌های آموزشی', navPricing: 'خرید و تعرفه',
+          heroBadge: 'کاملاً آفلاین و مستقل · پل ارتباطی دوسیم‌کارت اندروید · نسخه بین‌المللی',
+          heroTitle: 'گوشی اندرویدی خود را به درگاه پیامک اختصاصی و سرور REST API تبدیل کنید',
+          heroDesc: 'ارسال پیامک‌های انبوه اکسل، کدهای تایید OTP، صندوق گفتگوی دوطرفه و اتصال نرم‌افزارهای حسابداری بدون نیاز به پنل‌های ابری و اینترنت — با پشتیبانی از ۵ زبان، تقویم شمسی و میلادی و انطباق خودکار با قوانین ارسال پیامک کشورها.',
+          ctaBuy: 'انتخاب پلن و خرید لایسنس', ctaWatch: 'مشاهده آموزش‌های تصویری',
+          featTitle: 'طراحی‌شده برای پایداری داخلی و فروش بین‌المللی',
+          featSub: 'بدون کارمزد واسطه‌گری؛ تنها هزینه شارژ/بسته سیم‌کارت خودتان را می‌پردازید.',
+          features: [
+            ['📱 مسیریابی هوشمند دو سیم‌کارت', 'ارسال بر اساس پیش‌شماره اختصاصی یا اپراتور، چرخش نوبتی، سهمیه ساعتی/روزانه و Failover خودکار.'],
+            ['🌍 انطباق خودکار با قوانین کشورها', 'پروفایل‌های آماده ایران (سقف ۴۵۰ / لغو ۱۱)، انگلستان و اروپا (GDPR)، اسپانیا، برزیل، آمریکا، ترکیه و خلیج فارس.'],
+            ['📅 تقویم شمسی و میلادی + ارزهای جهانی', 'پشتیبانی کامل از شماره‌های E.164، انتخابگر تاریخ دوگانه و تعرفه با تومان، دلار، یورو، پوند، رئال و لیر.'],
+            ['🔌 اتصال سریع وای‌فای (QR) و USB پرتابل', 'اتصال گوشی با اسکن بارکد وای‌فای یا کابل USB بدون نیاز به نصب Android Studio روی ویندوز مشتری.'],
+            ['📊 ورود اکسل (.xlsx) و ضداسپم Spintax', 'نگاشت هوشمند ستون‌های اکسل، ارسال فردی/زمان‌بندی‌شده و متنوع‌سازی متن برای جلوگیری از مسدودی سیم‌کارت.'],
+            ['⚙️ درگاه REST API و وضعیت تحویل واقعی', 'اتصال آسان به حسابداری، CRM و سایت با کلید API و دریافت تیک تحویل مخابراتی (DELIVERED).']
+          ],
+          tutTitle: 'فیلم‌ها و راهنماهای آموزشی گام‌به‌گام',
+          tutSub: 'دموهای آموزشی تعاملی آماده پخش (و پشتیبانی خودکار از فایل‌های ویدیویی MP4 / لینک یوتیوب یا آپارات در آپدیت‌های بعدی).',
+          watchBtn: '▶ پخش آموزش',
+          priceTitle: 'تعرفه پلن‌های لایسنس و ثبت سفارش',
+          priceSub: 'پلن مورد نظر را انتخاب کنید. لیست قیمت‌ها به‌صورت زنده با مخزن گیت‌هاب و نرم‌افزار همگام است.',
+          checkoutTitle: 'ثبت سفارش و دریافت کلید لایسنس',
+          lblHwid: 'شناسه سخت‌افزاری سیستم (HWID)',
+          lblContact: 'شماره واتساپ / آیدی تلگرام / شماره تماس / ایمیل شما',
+          lblPref: 'روش پرداخت انتخابی',
+          lblMsg: 'متن آماده سفارش جهت ارسال به پشتیبانی',
+          btnWa: '💬 ثبت سفارش در واتساپ',
+          btnTg: '✈️ ارسال در تلگرام',
+          btnEitaa: '🟠 ارسال در ایتا',
+          btnEmail: '✉️ ارسال ایمیل',
+          btnCopy: '📋 کپی متن سفارش',
+          btnCrypto: '₿ پرداخت خودکار با ارز دیجیتال (USDT)',
+          btnCard: '💳 پرداخت با کارت بین‌المللی (Visa/Master)',
+          copied: '✓ کپی شد!',
+          toman: 'تومان', usd: 'USD',
+          perm: 'دائمی (مادام‌العمر)', days: '{d} روز',
+          currencyBtnUsd: '💵 دلار (USD)', currencyBtnToman: '🇮🇷 تومان',
+          footer: 'سامانه پیامک آفلاین شهروز — صفحه رسمی لایسنس و آموزش روی GitHub Pages'
+        },
+        ar: {
+          dir: 'rtl', locale: 'ar-SA',
+          brand: 'بوابة الرسائل شهروز',
+          navFeatures: 'المميزات', navTutorials: 'الشروحات المرئية', navPricing: 'الباقات والشراء',
+          heroBadge: 'بدون رسوم سحابية · شريحتان · جاهز للاستخدام العالمي',
+          heroTitle: 'حوّل أي هاتف أندرويد إلى بوابة SMS خاصة وخادم REST API',
+          heroDesc: 'حملات Excel الجماعية، رموز التحقق OTP، صندوق وارد ثنائي الاتجاه، وربط الأنظمة المحاسبية — مع التقويمين الميلادي والهجري الشمسي ودعم E.164 والامتثال التنظيمي للدول.',
+          ctaBuy: 'اختر الباقة واطلب الآن', ctaWatch: 'شاهد الشروحات التعليمية',
+          featTitle: 'مصمم للاعتمادية المحلية والانتشار العالمي',
+          featSub: 'ادفع فقط تكلفة شريحة الاتصال الخاصة بك دون وسطاء.',
+          features: [
+            ['📱 توجيه ذكي للشريحتين', 'توجيه حسب البادئات المخصصة أو التناوب، مع حدود يومية وحماية Failover التلقائية.'],
+            ['🌍 الامتثال لقوانين الدول', 'إعدادات جاهزة للخليج، المملكة المتحدة وأوروبا، إسبانيا، البرازيل، أمريكا، تركيا وإيران.'],
+            ['📅 تقويم وعملات متعددة', 'تقويم ميلادي وشمسي وأرقام دولية E.164 وعملات USD/EUR/GBP/AED/TRY.'],
+            ['🔌 اتصال Wi-Fi QR و USB محمول', 'ربط الهاتف بمسح رمز QR أو كابل USB بدون الحاجة إلى Android Studio.'],
+            ['📊 استيراد Excel و Spintax', 'دعم ملفات .xlsx مع متغيرات مخصصة وتنويع النصوص لتفادي الحظر.'],
+            ['⚙️ بوابة REST API وتقارير التسليم', 'ربط أنظمة ERP و CRM مع تتبع حالة التسليم الفعلي (DELIVERED).']
+          ],
+          tutTitle: 'الفيديوهات والشروحات التفاعلية خطوة بخطوة',
+          tutSub: 'شغّل الشرح التفاعلي مباشرة (مع دعم روابط MP4 ويوتيوب عند إضافتها).',
+          watchBtn: '▶ تشغيل الشرح',
+          priceTitle: 'باقات الترخيص التجاري والطلب الفوري',
+          priceSub: 'اختر مدة الترخيص أدناه لتجهيز طلب التفعيل مباشرة.',
+          checkoutTitle: 'إتمام طلب الترخيص',
+          lblHwid: 'معرّف الجهاز (Hardware ID)',
+          lblContact: 'رقم واتساب / تيليجرام / البريد الإلكتروني',
+          lblPref: 'طريقة الدفع المفضلة',
+          lblMsg: 'رسالة الطلب الجاهزة',
+          btnWa: '💬 الطلب عبر واتساب',
+          btnTg: '✈️ فتح تيليجرام',
+          btnEitaa: '🟠 فتح إيتا',
+          btnEmail: '✉️ إرسال بريد',
+          btnCopy: '📋 نسخ تفاصيل الطلب',
+          btnCrypto: '₿ الدفع التلقائي بالعملات الرقمية',
+          btnCard: '💳 الدفع بالبطاقة (Visa / Mastercard)',
+          copied: '✓ تم النسخ!',
+          toman: 'تومان', usd: 'USD',
+          perm: 'مدى الحياة', days: '{d} يوماً',
+          currencyBtnUsd: '💵 USD ($)', currencyBtnToman: '🇮🇷 تومان',
+          footer: 'بوابة الرسائل النصية شهروز — متجر التراخيص والشروحات الرسمي'
+        },
+        tr: {
+          dir: 'ltr', locale: 'tr-TR',
+          brand: 'Shahrooz SMS Ağ Geçidi',
+          navFeatures: 'Özellikler', navTutorials: 'Eğitim Videoları', navPricing: 'Planlar ve Satın Al',
+          heroBadge: 'Bulut Ücreti Yok · Çift SIM Android Köprüsü · Küresel',
+          heroTitle: 'Herhangi Bir Android Telefonu Özel SMS Ağ Geçidine ve REST API Sunucusuna Dönüştürün',
+          heroDesc: 'Excel toplu SMS, OTP doğrulama, iki yönlü gelen kutusu ve yerel REST API entegrasyonu — Miladi/Şemsi takvimler, E.164 numaralar ve ülke yasal uyumluluk profilleriyle.',
+          ctaBuy: 'Plan Seç ve Sipariş Ver', ctaWatch: 'Eğitimleri İzle',
+          featTitle: 'Yerel Güvenilirlik ve Küresel Kullanım İçin Tasarlandı',
+          featSub: 'Aracı ücreti yok; yalnızca kendi SIM operatör tarifenizi ödersiniz.',
+          features: [
+            ['📱 Akıllı Çift SIM Yönlendirme', 'Özel ön ek eşleştirme, dönüşümlü gönderim, günlük kota ve otomatik Failover.'],
+            ['🌍 Ülke Uyumluluk Profilleri', 'Türkiye (İYS/KVKK), İngiltere/AB (GDPR), İspanya, Brezilya, ABD, Körfez ve İran ayarları.'],
+            ['📅 Çoklu Takvim ve Para Birimi', 'Miladi ve Şemsi takvimler, E.164 telefon doğrulama ve TRY/USD/EUR/GBP desteği.'],
+            ['🔌 Taşınabilir USB ADB ve Wi-Fi QR', 'Android Studio gerekmeden QR kod veya taşınabilir USB ADB ile hızlı bağlantı.'],
+            ['📊 Excel İçe Aktarım ve Spintax', 'Kişiselleştirilmiş değişkenler ve spam karşıtı Spintax metin çeşitlendirme.'],
+            ['⚙️ REST API ve İletim Raporları', 'Muhasebe ve CRM yazılımlarını bağlayın, gerçek DELIVERED raporlarını izleyin.']
+          ],
+          tutTitle: 'Adım Adım Video Eğitimler ve Etkileşimli Rehber',
+          tutSub: 'Etkileşimli demoyu hemen izleyin veya MP4/YouTube bağlantılarınızı ekleyin.',
+          watchBtn: '▶ Rehberi İzle',
+          priceTitle: 'Ticari Lisans Planları ve Anında Sipariş',
+          priceSub: 'Aşağıdan lisans planını seçin ve HWID ile siparişinizi gönderin.',
+          checkoutTitle: 'Lisans Siparişini Tamamla',
+          lblHwid: 'Donanım Kimliği (Hardware ID)',
+          lblContact: 'WhatsApp / Telegram / Telefon / E-posta',
+          lblPref: 'Tercih Edilen Ödeme Yöntemi',
+          lblMsg: 'Hazır Sipariş Mesajı',
+          btnWa: '💬 WhatsApp ile Sipariş',
+          btnTg: '✈️ Telegram Aç',
+          btnEitaa: '🟠 Eitaa Aç',
+          btnEmail: '✉️ E-posta Gönder',
+          btnCopy: '📋 Siparişi Kopyala',
+          btnCrypto: '₿ Kripto ile Otomatik Öde',
+          btnCard: '💳 Kart ile Öde (Visa / Mastercard)',
+          copied: '✓ Kopyalandı!',
+          toman: 'Toman', usd: 'USD',
+          perm: 'Ömür Boyu', days: '{d} Gün',
+          currencyBtnUsd: '💵 USD ($)', currencyBtnToman: '🇮🇷 Toman',
+          footer: 'Shahrooz Çevrimdışı SMS Ağ Geçidi — Resmi Lisans ve Dokümantasyon Sayfası'
+        },
+        ckb: {
+          dir: 'rtl', locale: 'ckb-IQ',
+          brand: 'دەروازەی پەیامی شەهروز',
+          navFeatures: 'تایبەتمەندییەکان', navTutorials: 'ڤیدیۆی فێرکاری', navPricing: 'پلانەکان و کڕین',
+          heroBadge: 'بێ تێچووی هەوری · دوو سیمکارت · ئامادەی جیهانی',
+          heroTitle: 'هەر مۆبایلێکی ئەندرۆید بکە بە دەروازەی تایبەتی SMS و سێرڤەری REST API',
+          heroDesc: 'ناردنی بەکۆمەڵی Excel، کۆدی OTP، گفتوگۆی دوولایەنە و بەستنەوەی بەرنامەکانی ژمێریاری — لەگەڵ ڕۆژژمێری زایینی و هەتاوی و گونجانی یاسایی وڵاتان.',
+          ctaBuy: 'پلان هەڵبژێرە و داوابکە', ctaWatch: 'سەیری فێرکاری بکە',
+          featTitle: 'دروستکراوە بۆ کارکردنی ناوخۆیی و جیهانی',
+          featSub: 'تەنها تێچووی سیمکارتەکەی خۆت دەدەیت بەبێ نێوەندگیر.',
+          features: [
+            ['📱 ئاڕاستەکردنی زیرەکانەی دوو سیمکارت', 'گونجاندن بەپێی پێشگرە تایبەتەکان و پاراستنی Failover.'],
+            ['🌍 گونجانی یاسایی وڵاتان', 'ڕێکخستنی ئامادە بۆ بەریتانیا، ئەوروپا، بەڕازیل، تورکیا، عێراق و ئێران.'],
+            ['📅 ڕۆژژمێر و دراوی جۆراوجۆر', 'ڕۆژژمێری زایینی/هەتاوی و دراوی USD/EUR/GBP/IQD/Toman.'],
+            ['🔌 پەیوەندی خێرای Wi-Fi QR و USB', 'بەبێ پێویستی بە Android Studio تەنها بە QR یان USB ببەستەرەوە.'],
+            ['📊 هاوردەکردنی Excel و Spintax', 'ناردنی بەکۆمەڵ و گۆڕینی دەق بۆ پاراستنی سیمکارت.'],
+            ['⚙️ دەروازەی REST API و ڕاپۆرت', 'بەستنەوەی بەرنامەکان و وەرگرتنی دۆخی گەیشتن (DELIVERED).']
+          ],
+          tutTitle: 'ڤیدیۆ و ڕێنمایی فێرکاری هەنگاو بە هەنگاو',
+          tutSub: 'دیمۆی کارلێککەر ببینە یان بەستەری MP4 و یوتیوب زیاد بکە.',
+          watchBtn: '▶ بینینی فێرکاری',
+          priceTitle: 'پلانەکانی مۆڵەتی بازرگانی و داواکاری خێرا',
+          priceSub: 'پلانێک هەڵبژێرە بۆ ئامادەکردنی داواکاری بە HWID.',
+          checkoutTitle: 'تەواوکردنی داواکاری مۆڵەت',
+          lblHwid: 'ناسنامەی ڕەقەکاڵا (Hardware ID)',
+          lblContact: 'ژمارەی واتساپ / تێلێگرام / ئیمەیل',
+          lblPref: 'شێوازی پارەدان',
+          lblMsg: 'دەقی ئامادەکراوی داواکاری',
+          btnWa: '💬 داواکاری لە واتساپ',
+          btnTg: '✈️ کردنەوەی تێلێگرام',
+          btnEitaa: '🟠 کردنەوەی ئیتا',
+          btnEmail: '✉️ ناردنی ئیمەیل',
+          btnCopy: '📋 کۆپیکردنی داواکاری',
+          btnCrypto: '₿ پارەدانی خۆکار بە کریپتۆ',
+          btnCard: '💳 پارەدان بە کارت (Visa / Mastercard)',
+          copied: '✓ کۆپی کرا!',
+          toman: 'تومەن', usd: 'USD',
+          perm: 'هەمیشەیی', days: '{d} ڕۆژ',
+          currencyBtnUsd: '💵 USD ($)', currencyBtnToman: '🇮🇷 تومەن',
+          footer: 'دەروازەی پەیامی شەهروز — لاپەڕەی فەرمی مۆڵەت و فێرکاری لە GitHub Pages'
+        }
+      };
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var initLang = urlParams.get('lang') || 'en';
+      if (!COPY[initLang]) initLang = 'en';
+      var currentLang = initLang;
+      var currencyMode = currentLang === 'fa' ? 'toman' : 'usd';
+      var livePricing = FALLBACK_PRICING;
+      var selectedPlanId = urlParams.get('plan') || 'plan_5074';
+
+      var inpHwid = document.getElementById('inp-hwid');
+      var inpContact = document.getElementById('inp-contact');
+      var inpPref = document.getElementById('inp-pref');
+      var inpPreview = document.getElementById('inp-order-preview');
+      if (urlParams.get('hwid')) {
+        inpHwid.value = urlParams.get('hwid');
+      }
+
+      function getT() { return COPY[currentLang] || COPY.en; }
+
+      function planName(pl) {
+        return (pl.nameI18n && pl.nameI18n[currentLang]) || (pl.nameI18n && pl.nameI18n.en) || pl.name || pl.id;
+      }
+
+      function planDuration(pl) {
+        var t = getT();
+        var raw = String(pl.durationLabel || '').trim();
+        if (!raw) return '';
+        if (/مادام|دائم|lifetime/i.test(raw)) return t.perm;
+        if (/^\d+$/.test(raw)) return t.days.replace('{d}', Number(raw).toLocaleString(t.locale));
+        return raw;
+      }
+
+      function planPriceText(pl) {
+        var t = getT();
+        if (currencyMode === 'toman' && pl.priceToman) {
+          return Number(pl.priceToman).toLocaleString(t.locale) + ' ' + t.toman;
+        }
+        return pl.priceUsd ? '$' + Number(pl.priceUsd).toLocaleString('en-US') + ' ' + t.usd : 'Contact';
+      }
+
+      function renderLangBar() {
+        var bar = document.getElementById('lang-bar');
+        bar.innerHTML = '';
+        [['en', 'EN'], ['fa', 'فارسی'], ['ar', 'العربية'], ['tr', 'TR'], ['ckb', 'کوردی']].forEach(function(pair) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pill-btn' + (currentLang === pair[0] ? ' active' : '');
+          b.textContent = pair[1];
+          b.onclick = function() {
+            currentLang = pair[0];
+            currencyMode = currentLang === 'fa' ? 'toman' : 'usd';
+            renderAll();
+          };
+          bar.appendChild(b);
+        });
+        var curBtn = document.getElementById('currency-toggle');
+        var t = getT();
+        curBtn.textContent = currencyMode === 'usd' ? t.currencyBtnUsd : t.currencyBtnToman;
+        curBtn.onclick = function() {
+          currencyMode = currencyMode === 'usd' ? 'toman' : 'usd';
+          renderPlansAndCheckout();
+        };
+      }
+
+      function renderStaticTexts() {
+        var t = getT();
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = t.dir;
+        document.getElementById('ui-brand').textContent = t.brand;
+        document.getElementById('nav-features').textContent = t.navFeatures;
+        document.getElementById('nav-tutorials').textContent = t.navTutorials;
+        document.getElementById('nav-pricing').textContent = t.navPricing;
+        document.getElementById('ui-hero-badge').textContent = t.heroBadge;
+        document.getElementById('ui-hero-title').textContent = t.heroTitle;
+        document.getElementById('ui-hero-desc').textContent = t.heroDesc;
+        document.getElementById('ui-cta-buy').textContent = t.ctaBuy;
+        document.getElementById('ui-cta-watch').textContent = t.ctaWatch;
+        document.getElementById('ui-feat-title').textContent = t.featTitle;
+        document.getElementById('ui-feat-sub').textContent = t.featSub;
+        document.getElementById('ui-tut-title').textContent = t.tutTitle;
+        document.getElementById('ui-tut-sub').textContent = t.tutSub;
+        document.getElementById('ui-price-title').textContent = t.priceTitle;
+        document.getElementById('ui-price-sub').textContent = t.priceSub;
+        document.getElementById('ui-checkout-title').textContent = t.checkoutTitle;
+        document.getElementById('lbl-hwid').textContent = t.lblHwid;
+        document.getElementById('lbl-contact').textContent = t.lblContact;
+        document.getElementById('lbl-pref').textContent = t.lblPref;
+        document.getElementById('lbl-msg').textContent = t.lblMsg;
+        document.getElementById('ui-footer-text').textContent = t.footer;
+
+        var fGrid = document.getElementById('features-grid');
+        fGrid.innerHTML = '';
+        t.features.forEach(function(item) {
+          var div = document.createElement('div');
+          div.className = 'card';
+          div.innerHTML = '<h3>' + item[0] + '</h3><p>' + item[1] + '</p>';
+          fGrid.appendChild(div);
+        });
+      }
+
+      function renderTutorials() {
+        var t = getT();
+        var grid = document.getElementById('tutorials-grid');
+        grid.innerHTML = '';
+        var list = (livePricing && livePricing.tutorials) || FALLBACK_PRICING.tutorials;
+        list.forEach(function(item) {
+          var title = (item.title && (item.title[currentLang] || item.title.en)) || item.id;
+          var summary = (item.summary && (item.summary[currentLang] || item.summary.en)) || '';
+          var card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML =
+            '<div class="tut-thumb">' +
+              '<div class="play-circle">▶</div>' +
+              '<span class="dur-chip">' + (item.duration || '01:30') + '</span>' +
+            '</div>' +
+            '<h3>' + title + '</h3>' +
+            '<p style="margin-bottom:12px;">' + summary + '</p>' +
+            '<button type="button" class="pill-btn active">' + t.watchBtn + '</button>';
+          card.querySelector('.tut-thumb').onclick = function() { openTutorialModal(item, title); };
+          card.querySelector('button').onclick = function() { openTutorialModal(item, title); };
+          grid.appendChild(card);
+        });
+      }
+
+      function buildOrderText(plan) {
+        var hwid = inpHwid.value.trim() || '(HWID not pasted yet)';
+        var contact = inpContact.value.trim();
+        var pref = inpPref.value;
+        var pName = planName(plan);
+        var pPrice = planPriceText(plan);
+        if (currentLang === 'fa') {
+          return [
+            'سلام، درخواست خرید / فعال‌سازی لایسنس «سامانه پیامک آفلاین شهروز» را دارم.',
+            'پلن انتخابی: ' + pName + ' (' + pPrice + ')',
+            'روش پرداخت: ' + pref,
+            contact ? 'شماره / آیدی من: ' + contact : '',
+            'شناسه سخت‌افزاری (HWID): ' + hwid
+          ].filter(Boolean).join('\n');
+        }
+        return [
+          'Hello, I want to purchase/activate a commercial license for "Shahrooz Offline SMS Gateway".',
+          'Selected Plan: ' + pName + ' (' + pPrice + ')',
+          'Payment Method: ' + pref,
+          contact ? 'My Contact: ' + contact : '',
+          'Hardware ID (HWID): ' + hwid
+        ].filter(Boolean).join('\n');
+      }
+
+      function renderPlansAndCheckout() {
+        var t = getT();
+        var plans = (livePricing && livePricing.plans) || FALLBACK_PRICING.plans;
+        var selectedPlan = plans.find(function(p) { return p.id === selectedPlanId; }) || plans[0];
+        if (!selectedPlan) return;
+        selectedPlanId = selectedPlan.id;
+
+        var pGrid = document.getElementById('plans-grid');
+        pGrid.innerHTML = '';
+        plans.forEach(function(pl) {
+          var div = document.createElement('div');
+          div.className = 'plan-card' + (pl.id === selectedPlanId ? ' selected' : '');
+          var feats = (pl.features && (pl.features[currentLang] || pl.features.en)) || [];
+          div.innerHTML =
+            '<div>' +
+              '<div style="font-size:14px; font-weight:800;">' + planName(pl) + '</div>' +
+              '<div class="plan-price">' + planPriceText(pl) + '</div>' +
+              '<div class="plan-dur">' + planDuration(pl) + '</div>' +
+              '<ul class="plan-list">' + feats.map(function(f) { return '<li>✓ ' + f + '</li>'; }).join('') + '</ul>' +
+            '</div>';
+          div.onclick = function() {
+            selectedPlanId = pl.id;
+            renderPlansAndCheckout();
+          };
+          pGrid.appendChild(div);
+        });
+
+        document.getElementById('ui-selected-summary').textContent =
+          planName(selectedPlan) + ' · ' + planPriceText(selectedPlan) + ' · ' + planDuration(selectedPlan);
+
+        var orderText = buildOrderText(selectedPlan);
+        inpPreview.value = orderText;
+
+        var cardBox = document.getElementById('iran-card-box');
+        if (currencyMode === 'toman' && livePricing.cardNumber) {
+          cardBox.style.display = 'block';
+          cardBox.innerHTML = '💳 <strong style="color:#38bdf8; font-family:monospace; letter-spacing:1px;">' +
+            livePricing.cardNumber.replace(/(\d{4})/g, '$1 ').trim() + '</strong> · ' +
+            (livePricing.cardHolder || '') + ' (' + (livePricing.bankName || '') + ')';
+        } else {
+          cardBox.style.display = 'none';
+        }
+
+        var btnWrap = document.getElementById('pay-buttons');
+        btnWrap.innerHTML = '';
+
+        // Method 1: Direct Order Buttons (WhatsApp, Telegram, Eitaa, Email, Copy)
+        var rawWa = String(livePricing.supportWhatsapp || livePricing.supportPhone || '').replace(/\D/g, '');
+        if (rawWa.startsWith('09') && rawWa.length === 11) rawWa = '98' + rawWa.slice(1);
+        if (rawWa) {
+          var aWa = document.createElement('a');
+          aWa.className = 'pay-btn';
+          aWa.style.background = '#059669'; aWa.style.color = '#fff';
+          aWa.href = 'https://wa.me/' + rawWa + '?text=' + encodeURIComponent(orderText);
+          aWa.target = '_blank';
+          aWa.textContent = t.btnWa;
+          btnWrap.appendChild(aWa);
+        }
+        if (livePricing.supportTelegram) {
+          var aTg = document.createElement('a');
+          aTg.className = 'pay-btn';
+          aTg.style.background = '#0284c7'; aTg.style.color = '#fff';
+          aTg.href = 'https://t.me/' + livePricing.supportTelegram.replace('@', '');
+          aTg.target = '_blank';
+          aTg.textContent = t.btnTg;
+          btnWrap.appendChild(aTg);
+        }
+        if (currentLang === 'fa' && livePricing.supportEitaa) {
+          var aEi = document.createElement('a');
+          aEi.className = 'pay-btn';
+          aEi.style.background = '#d97706'; aEi.style.color = '#fff';
+          aEi.href = 'https://eitaa.com/' + livePricing.supportEitaa.replace('@', '');
+          aEi.target = '_blank';
+          aEi.textContent = t.btnEitaa;
+          btnWrap.appendChild(aEi);
+        }
+        if (livePricing.supportEmail) {
+          var aEm = document.createElement('a');
+          aEm.className = 'pay-btn';
+          aEm.style.background = '#4f46e5'; aEm.style.color = '#fff';
+          aEm.href = 'mailto:' + livePricing.supportEmail + '?subject=' + encodeURIComponent('License Order: ' + planName(selectedPlan)) + '&body=' + encodeURIComponent(orderText);
+          aEm.textContent = t.btnEmail;
+          btnWrap.appendChild(aEm);
+        }
+
+        // Method 2: Crypto Gateway (Automatically enabled when configured in pricing.json)
+        var pm = livePricing.paymentMethods || {};
+        var cryptoUrl = selectedPlan.cryptoUrl || (pm.cryptoGateway && pm.cryptoGateway.fallbackUrl);
+        if (pm.cryptoGateway && pm.cryptoGateway.enabled && cryptoUrl) {
+          var sep = cryptoUrl.indexOf('?') >= 0 ? '&' : '?';
+          var aCry = document.createElement('a');
+          aCry.className = 'pay-btn';
+          aCry.style.background = 'rgba(245,158,11,0.18)'; aCry.style.color = '#fcd34d'; aCry.style.borderColor = '#f59e0b';
+          aCry.href = cryptoUrl + sep + 'hwid=' + encodeURIComponent(inpHwid.value.trim()) + '&plan=' + encodeURIComponent(selectedPlan.id);
+          aCry.target = '_blank';
+          aCry.textContent = t.btnCrypto;
+          btnWrap.appendChild(aCry);
+        }
+
+        // Method 3: International Card Gateway (Visa/Mastercard/LemonSqueezy/Stripe)
+        var cardUrl = selectedPlan.cardGatewayUrl || (pm.cardGateway && pm.cardGateway.fallbackUrl);
+        if (pm.cardGateway && pm.cardGateway.enabled && cardUrl) {
+          var sepC = cardUrl.indexOf('?') >= 0 ? '&' : '?';
+          var aCard = document.createElement('a');
+          aCard.className = 'pay-btn';
+          aCard.style.background = 'rgba(99,102,241,0.2)'; aCard.style.color = '#c7d2fe'; aCard.style.borderColor = '#6366f1';
+          aCard.href = cardUrl + sepC + 'hwid=' + encodeURIComponent(inpHwid.value.trim()) + '&plan=' + encodeURIComponent(selectedPlan.id);
+          aCard.target = '_blank';
+          aCard.textContent = t.btnCard;
+          btnWrap.appendChild(aCard);
+        }
+
+        var cBtn = document.createElement('button');
+        cBtn.type = 'button';
+        cBtn.className = 'pay-btn';
+        cBtn.style.background = '#1e293b'; cBtn.style.color = '#f8fafc'; cBtn.style.borderColor = '#475569';
+        cBtn.textContent = t.btnCopy;
+        cBtn.onclick = function() {
+          navigator.clipboard.writeText(inpPreview.value).then(function() {
+            cBtn.textContent = t.copied;
+            setTimeout(function() { cBtn.textContent = getT().btnCopy; }, 2000);
+          });
+        };
+        btnWrap.appendChild(cBtn);
+      }
+
+      [inpHwid, inpContact, inpPref].forEach(function(el) {
+        el.addEventListener('input', renderPlansAndCheckout);
+        el.addEventListener('change', renderPlansAndCheckout);
+      });
+
+      // Built-in Animated Canvas Walkthrough Player (or real MP4/YouTube if videoUrl set in pricing.json)
+      var animRaf = 0;
+      var animPlaying = true;
+      var animProgress = 0;
+      var activeTutId = 'connect';
+
+      var DEMO_SCRIPTS = {
+        connect: [
+          { title: 'Step 1 · Open Connections Tab', sub: 'Desktop generates a Local Wi-Fi QR Code & detects portable ADB automatically.', badge: 'Wi-Fi QR + USB' },
+          { title: 'Step 2 · Scan QR on Android App', sub: 'Open SMS Gateway Companion App on Android and scan QR (or plug USB cable).', badge: 'Connected ✓' },
+          { title: 'Step 3 · Real-Time Telemetry Live', sub: 'Battery %, Wi-Fi/USB signal, SIM 1 & SIM 2 status sync in Dashboard every 3s.', badge: 'SIM Ready' }
+        ],
+        license: [
+          { title: 'Step 1 · Copy Hardware ID (HWID)', sub: 'Each workstation has a unique hardware fingerprint shown in the lock screen.', badge: 'HWID-A4F2-...' },
+          { title: 'Step 2 · Select Plan & Inquire / Buy', sub: 'Choose 1-Month, 1-Year, 5-Year or Lifetime and send pre-filled WhatsApp/Web order.', badge: 'Plan Selected' },
+          { title: 'Step 3 · Paste Key & Unlock', sub: 'Paste your 16-char or Ed25519 digital key to activate permanently or per plan.', badge: 'Activated 🛡️' }
+        ],
+        campaigns: [
+          { title: 'Step 1 · Load .xlsx / .csv Contact Sheet', sub: 'Map Phone, Name, Custom Variables & Birthday columns automatically.', badge: '2,000 Rows' },
+          { title: 'Step 2 · Apply Spintax & Calendar', sub: 'Rotate greetings with {Hi|Hello|Greetings} and schedule via Gregorian or Jalali.', badge: 'Spintax Active' },
+          { title: 'Step 3 · Choose Country Compliance', sub: 'UK/EU PECR, Spain LSSI, Brazil LGPD, US TCPA or Iran rules set Quiet Hours & Opt-Out.', badge: 'GDPR / Compliant' }
+        ],
+        api: [
+          { title: 'Step 1 · Create Scoped API Key', sub: 'Generate API token with sms:send, otp, or messages:read permissions.', badge: 'x-api-key' },
+          { title: 'Step 2 · Configure Dual-SIM Prefix Routing', sub: 'Assign SIM 1 prefixes (+447, +346) and SIM 2 (+5511, +1) with auto failover.', badge: 'SIM 1 ↔ SIM 2' },
+          { title: 'Step 3 · Track Delivery Reports (DELIVERED)', sub: 'Receive live webhooks and carrier delivery confirmation back to ERP/CRM.', badge: '200 OK · DELIVERED' }
+        ]
+      };
+
+      function drawDemoFrame(canvas, tutId, tSec) {
+        var ctx = canvas.getContext('2d');
+        var steps = DEMO_SCRIPTS[tutId] || DEMO_SCRIPTS.connect;
+        var idx = Math.floor(tSec / 4) % steps.length;
+        var step = steps[idx];
+        var frac = (tSec % 4) / 4;
+
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Simulated Desktop Window Frame
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = 'rgba(99,102,241,0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(36, 28, 728, 340, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        // Top Window Header
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(38, 30, 724, 38);
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 14px monospace';
+        ctx.fillText('Shahrooz SMS Gateway · ' + step.badge, 56, 54);
+
+        // Animated Content Cards
+        ctx.fillStyle = 'rgba(79,70,229,0.22)';
+        ctx.beginPath();
+        ctx.roundRect(64, 92, 420, 210, 12);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText(step.title, 84, 138);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '14px sans-serif';
+        var words = step.sub.split(' ');
+        var line = '';
+        var y = 176;
+        words.forEach(function(w) {
+          if ((line + w).length > 46) {
+            ctx.fillText(line, 84, y);
+            y += 24;
+            line = w + ' ';
+          } else {
+            line += w + ' ';
+          }
+        });
+        if (line) ctx.fillText(line, 84, y);
+
+        // Animated Right-side Phone / Status Card
+        ctx.fillStyle = 'rgba(16,185,129,0.14)';
+        ctx.strokeStyle = 'rgba(16,185,129,0.45)';
+        ctx.beginPath();
+        ctx.roundRect(510, 92, 224, 210, 14);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 15px monospace';
+        ctx.fillText(step.badge, 535, 138);
+
+        // Animated progress pulse bar
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(535, 175, 174, 10);
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(535, 175, Math.max(12, Math.round(174 * frac)), 10);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '12px monospace';
+        ctx.fillText('Step ' + (idx + 1) + ' / ' + steps.length, 535, 215);
+
+        // Bottom Timeline Progress
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(36, 392, 728, 8);
+        ctx.fillStyle = '#6366f1';
+        var totalFrac = ((idx + frac) / steps.length);
+        ctx.fillRect(36, 392, Math.round(728 * totalFrac), 8);
+
+        document.getElementById('tut-step-indicator').textContent = (idx + 1) + ' / ' + steps.length;
+        document.getElementById('tut-caption').textContent = step.title;
+      }
+
+      function stopAnim() {
+        if (animRaf) cancelAnimationFrame(animRaf);
+        animRaf = 0;
+      }
+
+      function openTutorialModal(item, title) {
+        stopAnim();
+        var modal = document.getElementById('tut-modal');
+        document.getElementById('tut-modal-title').textContent = title;
+        var wrap = document.getElementById('tut-media-wrap');
+        var controls = document.getElementById('tut-controls');
+
+        if (item.videoUrl && item.videoUrl.trim()) {
+          controls.style.display = 'none';
+          var u = item.videoUrl.trim();
+          if (/youtube\.com|youtu\.be|aparat\.com/i.test(u)) {
+            wrap.innerHTML = '<iframe src="' + u + '" style="width:100%; aspect-ratio:16/9; border:none; border-radius:12px;" allowfullscreen></iframe>';
+          } else {
+            wrap.innerHTML = '<video src="' + u + '" controls autoplay style="width:100%; aspect-ratio:16/9; border-radius:12px; background:#000;"></video>';
+          }
+        } else {
+          controls.style.display = 'flex';
+          wrap.innerHTML = '<canvas id="tut-canvas" class="demo-screen" width="800" height="450"></canvas>';
+          activeTutId = item.id || 'connect';
+          animPlaying = true;
+          animProgress = 0;
+          var lastTs = performance.now();
+          var loop = function(now) {
+            if (animPlaying) animProgress += (now - lastTs) / 1000;
+            lastTs = now;
+            var cv = document.getElementById('tut-canvas');
+            if (cv) drawDemoFrame(cv, activeTutId, animProgress);
+            animRaf = requestAnimationFrame(loop);
+          };
+          animRaf = requestAnimationFrame(loop);
+        }
+        modal.style.display = 'flex';
+      }
+
+      document.getElementById('tut-play-btn').onclick = function() {
+        animPlaying = !animPlaying;
+      };
+      document.getElementById('tut-close-btn').onclick = function() {
+        stopAnim();
+        document.getElementById('tut-modal').style.display = 'none';
+        document.getElementById('tut-media-wrap').innerHTML = '';
+      };
+
+      function renderAll() {
+        renderLangBar();
+        renderStaticTexts();
+        renderTutorials();
+        renderPlansAndCheckout();
+      }
+
+      renderAll();
+      fetch('./pricing.json?t=' + Date.now())
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(json) {
+          if (json && Array.isArray(json.plans)) {
+            livePricing = json;
+            document.getElementById('ui-feed-status').textContent =
+              'Live Feed · ' + (json.updatedAt ? String(json.updatedAt).slice(0, 10) : '');
+            renderAll();
+          }
+        })
+        .catch(function() { /* fallback active */ });
+    })();
+  </script>
+</body>
+</html>
