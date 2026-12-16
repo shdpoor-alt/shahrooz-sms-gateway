@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-06T15:30:00Z",
+  "updatedAt": "2026-12-15T10:30:00Z",
   "productName": {
-    "en": "Shahrooz Offline SMS Gateway",
-    "fa": "سامانه پیامک آفلاین شهروز",
+    "en": "Shahrouz Desktop SMS Manager",
+    "fa": "سامانه مدیریت پیامک دسکتاپ شهروز",
     "ar": "بوابة الرسائل النصية غير المتصلة",
-    "tr": "Shahrooz Çevrimdışı SMS Ağ Geçidi",
+    "tr": "Shahrouz Çevrimdışı SMS Ağ Geçidi",
     "ckb": "دەروازەی پەیامی ئۆفلاین"
   },
   "edition": {
@@ -14,107 +14,109 @@
     "tr": "Ticari Sınırsız Sürüm",
     "ckb": "وەشانی بازرگانی بێ سنوور"
   },
-  "priceToman": "1200000",
+  "priceToman": "1000000",
   "priceUsd": "39",
   "plans": [
     {
-      "id": "annual",
-      "name": "لایسنس دائمی",
+      "id": "free_trial",
+      "isFree": true,
+      "name": "تست رایگان ۱۰ روزه (تا ۳۰ پیامک)",
       "nameI18n": {
-        "en": "Lifetime License",
-        "fa": "لایسنس دائمی",
-        "ar": "ترخيص مدى الحياة",
-        "tr": "Ömür Boyu Lisans",
-        "ckb": "مۆڵەتی هەمیشەیی"
+        "en": "Free 10-Day Trial (Up to 30 SMS)",
+        "fa": "تست رایگان ۱۰ روزه (تا ۳۰ پیامک)",
+        "ar": "تجربة مجانية لمدة 10 أيام (حتى 30 رسالة)",
+        "tr": "10 Günlük Ücretsiz Deneme (30 SMS'e kadar)",
+        "ckb": "تاقیکردنەوەی خۆڕایی ١٠ ڕۆژە (تا ٣٠ پەیام)"
       },
-      "badge": "Best Value",
+      "badge": "Auto-Trial · 1 PC",
+      "priceToman": "0",
+      "priceUsd": "0",
+      "durationLabel": "10 · ۱ دستگاه",
+      "features": {
+        "en": ["10 days auto-trial without initial key", "Up to 30 outbound SMS across all modules", "Full REST API, Excel & USB/Wi-Fi/Modem testing"],
+        "fa": ["۱۰ روز تست خودکار بدون نیاز به کلید اولیه", "سقف ارسال ۳۰ پیامک آزمایشی", "تست کامل REST API، اکسل، گوشی و مودم"]
+      },
+      "cryptoUrl": "",
+      "cardGatewayUrl": ""
+    },
+    {
+      "id": "annual",
+      "name": "لایسنس دائمی (۱ دستگاه)",
+      "nameI18n": {
+        "en": "Lifetime License (1 PC)",
+        "fa": "لایسنس دائمی (۱ دستگاه)",
+        "ar": "ترخيص مدى الحياة (جهاز 1)",
+        "tr": "Ömür Boyu Lisans (1 PC)",
+        "ckb": "مۆڵەتی هەمیشەیی (١ ئامێر)"
+      },
+      "badge": "Perpetual · 1 PC",
       "priceToman": "25000000",
       "priceUsd": "199",
-      "durationLabel": "مادام العمر",
+      "durationLabel": "مادام‌العمر · ۱ رایانه",
       "features": {
-        "en": ["Unlimited SMS & devices", "Lifetime updates", "All compliance presets & API"],
-        "fa": ["ارسال و گوشی نامحدود", "آپدیت مادام‌العمر", "تمام پروفایل‌های قانونی و API"]
+        "en": ["1 HWID-bound PC (unlimited SMS)", "Lifetime updates & owner identity binding", "All compliance presets & REST API"],
+        "fa": ["۱ رایانه با قفل HWID و پیامک نامحدود", "آپدیت مادام‌العمر و ثبت نام مالک", "تمام پروفایل‌های قانونی و API"]
       },
       "cryptoUrl": "",
       "cardGatewayUrl": ""
     },
     {
       "id": "lifetime",
-      "name": "لایسنس پنج ساله",
+      "name": "لایسنس پنج ساله (۱ دستگاه)",
       "nameI18n": {
-        "en": "5-Year License",
-        "fa": "لایسنس پنج ساله",
-        "ar": "ترخيص 5 سنوات",
-        "tr": "5 Yıllık Lisans",
-        "ckb": "مۆڵەتی ٥ ساڵە"
+        "en": "5-Year License (1 PC)",
+        "fa": "لایسنس پنج ساله (۱ دستگاه)",
+        "ar": "ترخيص 5 سنوات (جهاز 1)",
+        "tr": "5 Yıllık Lisans (1 PC)",
+        "ckb": "مۆڵەتی ٥ ساڵە (١ ئامێر)"
       },
       "priceToman": "4000000",
       "priceUsd": "99",
-      "durationLabel": "1825",
+      "durationLabel": "1825 · ۱ دستگاه",
       "features": {
-        "en": ["5-year full commercial access", "Dual-SIM & smart failover", "Priority support"],
-        "fa": ["۵ سال دسترسی کامل تجاری", "مدیریت دوسیم‌کارت و Failover", "پشتیبانی ویژه"]
+        "en": ["5-year full access on 1 PC", "Dual-SIM & smart failover", "Priority support"],
+        "fa": ["۵ سال دسترسی کامل روی ۱ رایانه", "مدیریت دوسیم‌کارت و Failover", "پشتیبانی ویژه"]
       },
       "cryptoUrl": "",
       "cardGatewayUrl": ""
     },
     {
       "id": "plan_5074",
-      "name": "لایسنس یک ساله",
+      "name": "لایسنس یک ساله (۱ دستگاه)",
       "nameI18n": {
-        "en": "1-Year License",
-        "fa": "لایسنس یک ساله",
-        "ar": "ترخيص سنة واحدة",
-        "tr": "1 Yıllık Lisans",
-        "ckb": "مۆڵەتی ١ ساڵە"
+        "en": "1-Year License (1 PC)",
+        "fa": "لایسنس یک ساله (۱ دستگاه)",
+        "ar": "ترخيص سنة واحدة (جهاز 1)",
+        "tr": "1 Yıllık Lisans (1 PC)",
+        "ckb": "مۆڵەتی ١ ساڵە (١ ئامێر)"
       },
       "badge": "Popular",
       "priceToman": "1000000",
       "priceUsd": "39",
-      "durationLabel": "365",
+      "durationLabel": "365 · ۱ دستگاه",
       "features": {
-        "en": ["365 days full access", "Excel bulk campaigns & Spintax", "Local REST API + Webhooks"],
-        "fa": ["۳۶۵ روز دسترسی کامل", "ارسال انبوه اکسل و Spintax", "درگاه REST API و وب‌هوک"]
+        "en": ["365 days full access (1 Windows PC)", "Excel bulk campaigns & Spintax", "Local REST API + Webhooks"],
+        "fa": ["۳۶۵ روز دسترسی کامل (۱ رایانه)", "ارسال انبوه اکسل و Spintax", "درگاه REST API و وب‌هوک"]
       },
       "cryptoUrl": "",
       "cardGatewayUrl": ""
     },
     {
       "id": "plan_0189",
-      "name": "لایسنس 1ماهه",
+      "name": "لایسنس ۱ ماهه (۱ دستگاه)",
       "nameI18n": {
-        "en": "1-Month License",
-        "fa": "لایسنس ۱ ماهه",
-        "ar": "ترخيص شهر واحد",
-        "tr": "1 Aylık Lisans",
-        "ckb": "مۆڵەتی ١ مانگە"
+        "en": "1-Month License (1 PC)",
+        "fa": "لایسنس ۱ ماهه (۱ دستگاه)",
+        "ar": "ترخيص شهر واحد (جهاز 1)",
+        "tr": "1 Aylık Lisans (1 PC)",
+        "ckb": "مۆڵەتی ١ مانگە (١ ئامێر)"
       },
       "priceToman": "100000",
       "priceUsd": "9",
-      "durationLabel": "30",
+      "durationLabel": "30 · ۱ دستگاه",
       "features": {
-        "en": ["30 days full gateway access", "All global languages & calendars"],
-        "fa": ["۳۰ روز دسترسی کامل", "تمام زبان‌ها و تقویم‌های جهانی"]
-      },
-      "cryptoUrl": "",
-      "cardGatewayUrl": ""
-    },
-    {
-      "id": "plan_9567",
-      "name": "پلن تست 10 روز",
-      "nameI18n": {
-        "en": "10-Day Evaluation",
-        "fa": "پلن تست ۱۰ روزه",
-        "ar": "تجربة 10 أيام",
-        "tr": "10 Günlük Deneme",
-        "ckb": "تاقیکردنەوەی ١٠ ڕۆژە"
-      },
-      "priceToman": "30000",
-      "priceUsd": "3",
-      "durationLabel": "10",
-      "features": {
-        "en": ["10 days evaluation", "Test Android bridge + desktop"],
-        "fa": ["۱۰ روز تست کامل", "آزمایش اتصال گوشی و دسکتاپ"]
+        "en": ["30 days full gateway access (1 PC)", "REST API + all global languages & calendars"],
+        "fa": ["۳۰ روز دسترسی کامل (۱ رایانه)", "REST API + تمام زبان‌ها و تقویم‌های جهانی"]
       },
       "cryptoUrl": "",
       "cardGatewayUrl": ""
@@ -134,16 +136,58 @@
   "supportBale": "",
   "supportEmail": "",
   "downloads": {
-    "version": "1.0.0",
-    "windowsSetupUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.0.0.exe",
-    "windowsFileName": "SMS-Manager-Offline-Setup-1.0.0.exe",
-    "windowsSizeMb": "239.27",
-    "windowsSha256": "1C84242503BCF6A33DDBA2192B8B2CF8FBE0C187CBE8AAB96DA6319CE8F406E8",
+    "version": "1.1.0",
+    "windowsSetupUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.1.0.exe",
+    "windowsFileName": "SMS-Manager-Offline-Setup-1.1.0.exe",
+    "windowsSizeMb": "190.19",
+    "windowsSha256": "9FD0829FB17D991AF637D218D6A3D0164ABC4AE3F3BFE745223A32A25E43E047",
     "androidApkUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk",
     "androidFileName": "sms-manager-mobile.apk",
-    "androidSizeMb": "9.13",
-    "androidSha256": "1E39C1E372D98EA6DF5E927AD9D156BF57F4C43B7ADE42DBE0F049FCA5E06F28"
+    "androidSizeMb": "3.90",
+    "androidSha256": "E40DAEE044C8E6838CA9C7A90BD9C128194153015B30F5BBA3BE0FE9D93B0888"
   },
+  "releases": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-13",
+      "isLatest": true,
+      "windowsUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.1.0.exe",
+      "androidUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk",
+      "notes": {
+        "fa": [
+          "مهاجرت دیتابیس به SQLite (حالت WAL) با انتقال خودکار از JSON قبلی",
+          "پشتیبانی همگانی از مودم‌های سیم‌کارت‌خور USB (سریال COM/AT و وب Huawei HiLink / ZTE)",
+          "رفع قطع اتصال وای‌فای در پس‌زمینه اندروید (WakeLock و WifiLock و آستانه ۹۰ ثانیه سرور)",
+          "نصاب دوزبانه ویندوز (فارسی / انگلیسی) و رفع تکرار صفحه توافقنامه",
+          "افزودن دکمه بررسی آپدیت و خروجی گزارش عیب‌یابی آفلاین (بدون اطلاعات حساس)"
+        ],
+        "en": [
+          "Migrated storage to SQLite (WAL mode) with automatic legacy JSON migration",
+          "Added universal USB SIM modem support (Serial COM/AT + Huawei HiLink / ZTE Web API)",
+          "Fixed Android background Wi-Fi drops (WakeLock, WifiLock, 90s server threshold)",
+          "Bilingual Windows installer (Persian / English) with single license prompt",
+          "Added offline-safe update checker and PII-free diagnostic support bundle"
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "isLatest": false,
+      "windowsUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/download/v1.0.0/SMS-Manager-Offline-Setup-1.0.0.exe",
+      "androidUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/download/v1.0.0/sms-manager-mobile.apk",
+      "notes": {
+        "fa": [
+          "انتشار اولیه نسخه تجاری آفلاین دسکتاپ و اپلیکیشن همراه اندروید",
+          "پشتیبانی از اتصال Wi-Fi (QR) و کابل USB (ADB)، ارسال انبوه اکسل و REST API"
+        ],
+        "en": [
+          "Initial commercial offline desktop & Android companion release",
+          "Local Wi-Fi QR pairing, USB ADB bridge, Excel bulk campaigns, and REST API"
+        ]
+      }
+    }
+  ],
   "paymentMethods": {
     "directOrder": {
       "enabled": true,
