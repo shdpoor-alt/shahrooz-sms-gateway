@@ -1,23 +1,24 @@
-# Shahrooz Offline SMS Gateway (سامانه پیامک آفلاین شهروز)
+# Shahrouz Desktop SMS Manager (سامانه مدیریت پیامک دسکتاپ شهروز)
 
-> Self-hosted, internet-independent Windows desktop & Android dual-SIM SMS gateway and REST API server.
+> Self-hosted, internet-independent Windows desktop & Android dual-SIM SMS gateway, hardware GSM/LTE modem bridge, and local REST API server.
 
-- Official Website (English / Global): https://shdpoor-alt.github.io/shahrooz-sms-gateway/
-- Official Website (Persian / فارسی): https://shdpoor-alt.github.io/shahrooz-sms-gateway/fa.html
+- Official Website (Global / English): https://shdpoor-alt.github.io/shahrooz-sms-gateway/
+- Official Website (Persian / فارسی): https://shdpoor-alt.github.io/shahrooz-sms-gateway/?lang=fa
 - Live Pricing & Plans JSON Feed: https://shdpoor-alt.github.io/shahrooz-sms-gateway/pricing.json
-- Windows Installer (.exe, 239.27 MB): https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.0.0.exe
-- Android Companion App (.apk, 9.13 MB): https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk
+- Windows Installer (.exe, 190.39 MB): https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.1.0.exe
+- Android Companion App (.apk, 3.90 MB): https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk
+- Direct Support & Sales: Email `shahrouzsoftware@gmail.com` | Telegram & Eitaa `@shahrouzsoftware` | WhatsApp `+989387372770` (`@shahrouzsoftware`)
 
 ## Core Capabilities
-- **100% Offline & Local Network Operation**: Relays SMS through your own Android smartphone over local Wi-Fi (QR pairing) or zero-setup portable USB ADB (`platform-tools` bundled). Zero cloud subscription or per-message gateway markups.
-- **Dual-SIM Routing & Failover**: Fixed, Round-Robin, Carrier/Prefix matching (custom comma-separated prefixes worldwide like `+447`, `+346`, `+5511`, or Iranian carriers MCI/Irancell/Rightel), hourly/daily quotas, and automatic circuit breaker failover.
-- **International Standards & Compliance**: 5 UI languages (English, Persian, Arabic, Turkish, Sorani Kurdish), Gregorian & Solar Hijri (Jalali) calendars, E.164 international phone numbers, multi-currency cost tracking (USD, EUR, GBP, BRL, TRY, AED, IQD, Toman), and 1-click country compliance presets (UK/EU PECR & GDPR, Spain LSSI, Brazil LGPD/ANATEL, US/Canada TCPA, Turkey IYS/KVKK, GCC, Iran) with quiet hours and multilingual auto opt-out (`STOP`, `UNSUBSCRIBE`, `BAJA`, `SAIR`, `IPTAL`, `لغو ۱۱`).
+- **100% Offline & Local Network Operation**: Relays SMS through your own Android smartphone over local Wi-Fi (QR pairing), zero-setup portable USB ADB (`platform-tools` bundled), or USB GSM/LTE SIM modems (Serial COM/AT & Huawei HiLink / ZTE Web API). Zero cloud subscription or per-message gateway markups.
+- **Dual-SIM Routing & Failover**: Fixed, Round-Robin, Carrier/Prefix matching, hourly/daily quotas, and automatic circuit breaker failover.
+- **International Standards & Compliance**: 5 UI languages (English, Persian, Arabic, Turkish, Sorani Kurdish), Gregorian & Solar Hijri (Jalali) calendars, E.164 international phone numbers, multi-currency cost tracking, and 1-click country compliance presets with quiet hours and multilingual auto opt-out (`STOP`, `UNSUBSCRIBE`, `BAJA`, `SAIR`, `IPTAL`, `لغو ۱۱`).
 - **Excel Bulk Campaigns & Spintax**: Direct `.xlsx` / `.xls` / `.csv` import, smart column mapping, mail-merge variables, annual birthday/anniversary scheduling, and anti-spam Spintax variation (`{Hello|Hi|Greetings}`).
 - **Local REST API & Delivery Reports**: Scoped API keys (`sms:send`, `otp`, `messages:read`), interactive API docs, webhooks, and real-time telecom delivery status (`DELIVERED`).
 
 ## Licensing Plans (USD / Toman Reference)
-- 10-Day Evaluation: $3 USD / 30,000 Toman
-- 1-Month License: $9 USD / 100,000 Toman
-- 1-Year License: $39 USD / 1,000,000 Toman
-- 5-Year License: $99 USD / 4,000,000 Toman
-- Lifetime License: $199 USD / 25,000,000 Toman
+- Free 10-Day Auto-Trial (up to 30 SMS): $0 USD / 0 Toman
+- 1-Month License (1 PC): $9 USD / 100,000 Toman
+- 1-Year License (1 PC): $39 USD / 1,000,000 Toman
+- 5-Year License (1 PC): $99 USD / 4,000,000 Toman
+- Lifetime License (1 PC): $199 USD / 25,000,000 Toman
