@@ -15,7 +15,7 @@
     "ckb": "وەشانی بازرگانی بێ سنوور"
   },
   "priceToman": "1000000",
-  "priceUsd": "39",
+  "priceUsd": "9",
   "plans": [
     {
       "id": "free_trial",
@@ -51,7 +51,7 @@
       },
       "badge": "Perpetual · 1 PC",
       "priceToman": "25000000",
-      "priceUsd": "199",
+      "priceUsd": "79",
       "durationLabel": "مادام‌العمر · ۱ رایانه",
       "features": {
         "en": ["1 HWID-bound PC (unlimited SMS)", "Lifetime updates & owner identity binding", "All compliance presets & REST API"],
@@ -71,7 +71,7 @@
         "ckb": "مۆڵەتی ٥ ساڵە (١ ئامێر)"
       },
       "priceToman": "4000000",
-      "priceUsd": "99",
+      "priceUsd": "29",
       "durationLabel": "1825 · ۱ دستگاه",
       "features": {
         "en": ["5-year full access on 1 PC", "Dual-SIM & smart failover", "Priority support"],
@@ -92,7 +92,7 @@
       },
       "badge": "Popular",
       "priceToman": "1000000",
-      "priceUsd": "39",
+      "priceUsd": "9",
       "durationLabel": "365 · ۱ دستگاه",
       "features": {
         "en": ["365 days full access (1 Windows PC)", "Excel bulk campaigns & Spintax", "Local REST API + Webhooks"],
@@ -112,7 +112,7 @@
         "ckb": "مۆڵەتی ١ مانگە (١ ئامێر)"
       },
       "priceToman": "100000",
-      "priceUsd": "9",
+      "priceUsd": "2",
       "durationLabel": "30 · ۱ دستگاه",
       "features": {
         "en": ["30 days full gateway access (1 PC)", "REST API + all global languages & calendars"],
@@ -140,12 +140,12 @@
     "version": "1.1.0",
     "windowsSetupUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/SMS-Manager-Offline-Setup-1.1.0.exe",
     "windowsFileName": "SMS-Manager-Offline-Setup-1.1.0.exe",
-    "windowsSizeMb": "190.39",
-    "windowsSha256": "C55B0C991B092CA9A43141DC153EB8300264CAB56D55F5B41A7B1E9881C68F89",
+    "windowsSizeMb": "190.44",
+    "windowsSha256": "61E7EA138DFAE7C07E649F9FD48F41753CBEAB375BA02C79A4B37FA85AD0E4B8",
     "androidApkUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk",
     "androidFileName": "sms-manager-mobile.apk",
-    "androidSizeMb": "3.90",
-    "androidSha256": "E40DAEE044C8E6838CA9C7A90BD9C128194153015B30F5BBA3BE0FE9D93B0888"
+    "androidSizeMb": "3.92",
+    "androidSha256": "D0C77420449F600F9C1A47D9D1B9074E3DDF372753C242148BB6064E6BE4A2D8"
   },
   "releases": [
     {
@@ -156,20 +156,22 @@
       "androidUrl": "https://github.com/shdpoor-alt/shahrooz-sms-gateway/releases/latest/download/sms-manager-mobile.apk",
       "notes": {
         "fa": [
+          "افزودن اتصال بلوتوث (شبکه بلوتوث PAN با اپ اندروید + پورت سریال بلوتوث AT)",
+          "بازطراحی صفحه اتصال: ۴ کارت روش اتصال (Wi-Fi، USB، بلوتوث و مودم سیم‌کارتی) و لینک ویدیوی آموزشی",
+          "قفل امنیتی نشست پنل و کد تخفیف امضاشده (عمومی و اختصاصی HWID)",
           "مهاجرت دیتابیس به SQLite (حالت WAL) با انتقال خودکار از JSON قبلی",
           "پشتیبانی همگانی از مودم‌های سیم‌کارت‌خور USB (سریال COM/AT و وب Huawei HiLink / ZTE)",
           "رفع قطع اتصال وای‌فای در پس‌زمینه اندروید (WakeLock و WifiLock و آستانه ۹۰ ثانیه سرور)",
-          "نصاب دوزبانه ویندوز (فارسی / انگلیسی) و رفع تکرار صفحه توافقنامه",
-          "پنجره لایسنس چندزبانه با بروزرسانی خودکار تعرفه‌ها و هماهنگی روش پرداخت با زبان برنامه",
-          "افزودن دکمه بررسی آپدیت و خروجی گزارش عیب‌یابی آفلاین (بدون اطلاعات حساس)"
+          "نصاب دوزبانه ویندوز، پنجره لایسنس ۵ زبانه، بررسی آپدیت و گزارش عیب‌یابی آفلاین"
         ],
         "en": [
+          "Added Bluetooth connection (Bluetooth PAN with Android app + Bluetooth Serial AT port)",
+          "Redesigned Connections page with 4 method cards (Wi-Fi, USB, Bluetooth, SIM Modem) & tutorial links",
+          "Session-based panel security lock and Ed25519 signed promo codes (public & HWID-locked)",
           "Migrated storage to SQLite (WAL mode) with automatic legacy JSON migration",
-          "Added universal USB SIM modem support (Serial COM/AT + Huawei HiLink / ZTE Web API)",
+          "Universal USB SIM modem support (Serial COM/AT + Huawei HiLink / ZTE Web API)",
           "Fixed Android background Wi-Fi drops (WakeLock, WifiLock, 90s server threshold)",
-          "Bilingual Windows installer (Persian / English) with single license prompt",
-          "Multi-language license portal with automatic live pricing sync and language-bound checkout",
-          "Added offline-safe update checker and PII-free diagnostic support bundle"
+          "Bilingual Windows installer, 5-language license portal, update checker & diagnostic bundle"
         ]
       }
     },
@@ -216,12 +218,12 @@
       "duration": "01:45",
       "videoUrl": "",
       "title": {
-        "en": "1. Connect Android Phone (Wi-Fi QR & USB ADB)",
-        "fa": "۱. اتصال گوشی اندروید با Wi-Fi (QR) و کابل USB"
+        "en": "1. Connect Phone or Modem (Wi-Fi, USB, Bluetooth, SIM Modem)",
+        "fa": "۱. اتصال گوشی یا مودم (Wi-Fi، کابل USB، بلوتوث و مودم سیم‌کارتی)"
       },
       "summary": {
-        "en": "Install the Android companion APK, scan the pairing QR code on your local Wi-Fi or plug in via portable USB ADB in under 2 minutes.",
-        "fa": "نصب اپلیکیشن اندروید، اسکن کد QR در شبکه وای‌فای یا اتصال مستقیم با کابل USB و ADB پرتابل در کمتر از ۲ دقیقه."
+        "en": "Install the Android companion APK and scan QR via Wi-Fi, USB ADB, or Bluetooth PAN—or plug in a USB SIM modem directly.",
+        "fa": "نصب اپلیکیشن اندروید و اسکن کد QR از طریق وای‌فای، کابل USB یا بلوتوث، یا استفاده مستقیم از مودم سیم‌کارتی در کمتر از ۲ دقیقه."
       }
     },
     {
